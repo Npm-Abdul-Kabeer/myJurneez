@@ -289,7 +289,14 @@ body{font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-render
 @media (min-width:860px){.mjx-quotes{grid-template-columns:repeat(3,1fr);gap:48px}}
 .mjx-quote{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding-top:24px;border-top:1px solid var(--color-mj-line)}
 .mjx-quote-text{margin:0;font-size:18px;line-height:28px;font-weight:500}
-.mjx-topic{min-height:72px}
+.mjx-faq-head{padding-top:64px}
+.mjx-faq-list{padding:48px 0 64px}
+@media (min-width:860px){.mjx-faq-head{padding-top:96px}.mjx-faq-list{padding:64px 0 128px}}
+/* Filter pills (brief: full round for pills) */
+.mjx-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--color-mj-line);background:transparent;color:var(--color-mj-ink);font-size:16px;font-weight:600;cursor:pointer;transition:background-color .1s,border-color .1s,color .1s}
+.mjx-pill:hover{border-color:var(--mj-primary);color:var(--mj-primary)}
+.mjx-pill[aria-pressed=true]{background:var(--mj-primary);border-color:var(--mj-primary);color:#fff}
+.mjx-pill:focus-visible{outline:2px solid var(--mj-primary);outline-offset:3px}
 .mjx-cta-shade{background:linear-gradient(180deg,rgba(10,9,7,.55),rgba(10,9,7,.7))!important}
 /* Nothing under 14px (brief, type scale "Small") */
 .text-xs,.text-\[11px\],.text-\[12px\],.text-\[13px\]{font-size:14px!important;line-height:20px!important}
@@ -351,7 +358,7 @@ window.MJ_IMAGES = {
         menuToggle: "Menu",
         how: "How we work",
         about: "About us",
-        questions: "Questions",
+        questions: "FAQ",
         contact: "Contact",
         bookDemo: "Book a demo",
         toDark: "Switch to dark mode",
@@ -887,7 +894,7 @@ window.MJ_IMAGES = {
         }
       },
       questions: {
-        title: "Good questions.",
+        title: "Frequently asked questions",
         sub: "What owners ask us most, answered in a few lines.",
         filterLabel: "Filter questions by topic",
         statusAll: "Showing all {n} questions",
@@ -1352,7 +1359,7 @@ window.MJ_IMAGES = {
         menuToggle: "القائمة",
         how: "كيف نعمل",
         about: "من نحن",
-        questions: "الأسئلة",
+        questions: "الأسئلة الشائعة",
         contact: "تواصل معنا",
         bookDemo: "احجز عرضاً توضيحياً",
         toDark: "التبديل إلى الوضع الداكن",
@@ -1888,7 +1895,7 @@ window.MJ_IMAGES = {
         }
       },
       questions: {
-        title: "أسئلة في محلها.",
+        title: "الأسئلة الشائعة",
         sub: "أكثر ما يسألنا عنه الملاك، بإجابات قصيرة.",
         filterLabel: "تصفية الأسئلة حسب الموضوع",
         statusAll: "عرض كل الأسئلة ({n})",
@@ -5913,27 +5920,25 @@ window.MJ_IMAGES = {
       var phone = MJ.data.COMPANY.phone;
 
       return html`<main class="bg-mj-bg text-mj-ink">
-        <section data-key="q-hero" class="bg-[#0B4F47] text-white pt-20 min-[860px]:pt-28">
-          <div class="${WRAP + ' flex flex-col gap-12'}">
-            <div class="flex flex-col min-[860px]:flex-row min-[860px]:justify-between min-[860px]:items-end gap-6 min-[860px]:gap-10">
-              <div class="flex flex-col gap-4">
-                <h1 class="${H.display}">${c.title}</h1>
-                <p class="${H.lead + ' text-[#C9DDD8] max-w-[520px]'}">${c.sub}</p>
-              </div>
-              <p data-key="q-status" aria-live="polite" class="mjx-sr">${status}</p>
+        <section data-key="q-hero" class="mjx-faq-head">
+          <div class="${WRAP + ' flex flex-col gap-8'}">
+            <div class="flex flex-col gap-4">
+              <h1 class="${H.h1}">${c.title}</h1>
+              <p class="${H.lead + ' text-mj-muted max-w-[520px]'}">${c.sub}</p>
             </div>
-            <div role="group" aria-label="${c.filterLabel}" class="grid grid-cols-2 min-[860px]:grid-cols-4 gap-3 translate-y-10">
+            <p data-key="q-status" aria-live="polite" class="mjx-sr">${status}</p>
+            <div role="group" aria-label="${c.filterLabel}" class="flex flex-wrap gap-2">
               ${TOPICS.map(function (id) {
                 var on = id === s.topic;
-                return html`<button type="button" data-key="${id}" aria-pressed="${on ? 'true' : 'false'}" data-click="q:topic" data-topic="${id}" class="${'flex flex-col items-start gap-1.5 px-6 py-[22px] rounded-2xl mjx-topic justify-center text-start cursor-pointer transition-[background-color,box-shadow,transform] duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#E8C57E] ' + (on ? 'bg-[#E8C57E] text-mj-on-gold shadow-[0_20px_40px_rgba(0,0,0,0.18)]' : 'bg-mj-surface text-mj-ink shadow-[0_10px_30px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_rgba(0,0,0,0.14)]')}">
-                  <span class="text-base font-semibold">${c.topics[id]}</span>
+                return html`<button type="button" data-key="${id}" aria-pressed="${on ? 'true' : 'false'}" data-click="q:topic" data-topic="${id}" class="mjx-pill">
+                  <span>${c.topics[id]}</span>
                 </button>`;
               })}
             </div>
           </div>
         </section>
 
-        <section data-key="q-list" class="pt-28 pb-16 min-[860px]:pt-[112px] min-[860px]:pb-32">
+        <section data-key="q-list" class="mjx-faq-list">
           <div class="${WRAP + ' flex flex-col min-[860px]:flex-row gap-14 min-[860px]:gap-[72px] min-[860px]:items-start'}">
             <div id="q-list" data-key="${'list-' + s.topic}" class="mj-fade flex-1 min-w-0 flex flex-col border-t border-mj-line scroll-mt-24">
               ${list.map(function (q, i) {
