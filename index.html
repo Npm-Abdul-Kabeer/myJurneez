@@ -208,7 +208,7 @@ body{font-family:var(--font-body);font-optical-sizing:auto;-webkit-font-smoothin
 .mjx-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.3) 0%,rgba(10,9,7,0) 30%,rgba(10,9,7,.5) 65%,rgba(10,9,7,.85) 100%),linear-gradient(90deg,rgba(10,9,7,.55) 0%,rgba(10,9,7,0) 65%)}
 [dir=rtl] .mjx-hero-shade{background:linear-gradient(180deg,rgba(10,9,7,.3) 0%,rgba(10,9,7,0) 30%,rgba(10,9,7,.5) 65%,rgba(10,9,7,.85) 100%),linear-gradient(270deg,rgba(10,9,7,.55) 0%,rgba(10,9,7,0) 65%)}
 .mjx-hero-title{font-size:52px;line-height:1.05;letter-spacing:-.035em!important}
-@media (min-width:860px){.mjx-hero-title{font-size:96px}}
+@media (min-width:860px){.mjx-hero-title{font-size:84px}}
 [dir=rtl] .mjx-hero-title{line-height:1.3;letter-spacing:0!important}
 
 /* ---------- Home sections ---------- */
@@ -227,8 +227,6 @@ body{font-family:var(--font-body);font-optical-sizing:auto;-webkit-font-smoothin
 .mjx-pain{font-size:17px;line-height:26px;color:#9BA3A0}
 .mjx-fix{font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.015em;color:#fff}
 [dir=rtl] .mjx-fix{letter-spacing:0}
-.mjx-svcs{display:flex;flex-direction:column;gap:96px}
-@media (min-width:860px){.mjx-svcs{gap:160px}}
 .mjx-svc{display:grid;gap:48px;align-items:center}
 @media (min-width:860px){.mjx-svc{grid-template-columns:1fr 1fr;gap:96px}.mjx-flip>:first-child{order:2}}
 .mjx-svc-lead{margin:0;font-size:21px;line-height:30px;font-weight:500;max-width:520px}
@@ -236,12 +234,34 @@ body{font-family:var(--font-body);font-optical-sizing:auto;-webkit-font-smoothin
 .mjx-points li{counter-increment:mjx;display:grid;grid-template-columns:36px 1fr;padding:14px 0;border-top:1px solid var(--color-mj-line);font-size:16px;line-height:24px}
 .mjx-points li::before{content:counter(mjx,decimal-leading-zero);font-size:12px;line-height:24px;color:var(--color-mj-muted);font-variant-numeric:tabular-nums}
 .mjx-points li:last-child{border-bottom:1px solid var(--color-mj-line)}
-.mjx-svc-visual{display:flex;align-items:center;justify-content:center;padding:48px 24px}
-@media (min-width:860px){.mjx-svc-visual{padding:72px 48px;min-height:600px}}
-.mjx-sand{background:var(--color-mj-sand)}
-.mjx-mint{background:var(--color-mj-mint)}
-.mjx-report{width:100%;max-width:400px;display:flex;flex-direction:column;gap:24px;padding:32px;background:var(--color-mj-surface);box-shadow:0 1px 0 var(--color-mj-line),0 30px 60px -20px rgba(27,31,30,.18)}
-.mjx-photo{position:relative;width:100%;aspect-ratio:4/5;max-height:640px;overflow:hidden}
+.mjx-svc-name{margin:0;font-size:30px;line-height:38px;font-weight:600;letter-spacing:-.022em}
+@media (min-width:860px){.mjx-svc-name{font-size:36px;line-height:44px}}
+[dir=rtl] .mjx-svc-name{letter-spacing:0;line-height:1.4}
+/* One palette (Hareem, 11 Dec): paper, sand and night only. Purple, green and mint bands map onto it. */
+main section.bg-\[\#5E3672\],main section.bg-\[\#0B4F47\]{background-color:var(--color-mj-night)!important}
+main section.bg-mj-mint{background-color:var(--color-mj-sand)!important}
+.mjx-sec-head{display:flex;flex-direction:column;gap:16px;max-width:640px;margin-bottom:64px}
+@media (min-width:860px){.mjx-sec-head{margin-bottom:96px}}
+.mjx-svcs{display:flex;flex-direction:column;gap:96px}
+@media (min-width:860px){.mjx-svcs{gap:128px}}
+.mjx-svc-visual{display:flex;flex-direction:column;gap:32px}
+.mjx-photo{position:relative;width:100%;aspect-ratio:4/5;max-height:620px;overflow:hidden;border-radius:var(--mjx-radius)}
+.mjx-photo-wide{aspect-ratio:3/2}
+.mjx-stage{display:flex;align-items:center;justify-content:center;aspect-ratio:auto;max-height:none;padding:56px 0}
+@media (min-width:860px){.mjx-stage{aspect-ratio:4/5;max-height:620px;padding:0}}
+.mjx-device-screen p > span:last-child{white-space:nowrap}
+.mjx-stage-shade{position:absolute;inset:0;background:rgba(10,9,7,.15)}
+.mjx-device{position:relative;width:min(272px,72%);border-radius:36px;background:#141716;padding:10px;box-shadow:0 30px 60px rgba(10,9,7,.35)}
+.mjx-device-screen{border-radius:27px;background:var(--color-mj-bg);color:var(--color-mj-ink);padding:24px 18px;display:flex;flex-direction:column;gap:14px}
+.mjx-report{display:flex;flex-direction:column;gap:20px}
+.mjx-report-score{display:flex;align-items:center;gap:20px}
+.mjx-report-n{margin:0;font-size:56px;line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mjx-report-of{font-size:20px;font-weight:500;letter-spacing:0;color:var(--color-mj-muted);margin-inline-start:4px}
+.mjx-meter{height:2px;background:var(--color-mj-line);overflow:hidden}
+.mjx-meter span{display:block;height:100%;background:var(--color-mj-ink);transition:width 1.2s var(--mjx-ease)}
+.mjx-report-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.mjx-report-cols p{margin:0;font-size:15px;line-height:26px}
+.mjx-report-cols .mjx-report-h{font-size:13px;font-weight:600;color:var(--color-mj-muted);margin-bottom:6px}
 .mjx-channels{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;row-gap:6px;line-height:1.3;font-size:21px;font-weight:600;letter-spacing:-.015em}
 [dir=rtl] .mjx-channels{letter-spacing:0}
 .mjx-channels li:not(:last-child)::after{content:"\00B7";margin-inline:14px;color:var(--color-mj-muted)}
@@ -362,7 +382,8 @@ window.MJ_IMAGES = {
           ]
         },
         services: {
-          title: "Everything your apartment needs.",
+          title: "Our services.",
+          sub: "Three ways we look after your apartment, and everyone who stays in it.",
           advisory: {
             name: "Expert advisory",
             title: "We provide an expert review of your apartment.",
@@ -375,6 +396,7 @@ window.MJ_IMAGES = {
             ],
             link: "Learn more",
             report: "Expert review",
+            imgAlt: "The entrance of a residential building in Riyadh",
             score: "Building score",
             criteria: "14 criteria, 100 points",
             working: "What's working",
@@ -401,7 +423,8 @@ window.MJ_IMAGES = {
               { a: "Expected earnings", b: "SAR 18,400" },
               { a: "Next payout", b: "5th" }
             ],
-            portalNote: "Every booking from every channel, in one place."
+            portalNote: "Every booking from every channel, in one place.",
+            imgAlt: "An armchair by a window at night, with a view of the city"
           },
           listing: {
             name: "Listing and marketing",
@@ -1355,7 +1378,8 @@ window.MJ_IMAGES = {
           ]
         },
         services: {
-          title: "كل ما تحتاجه شقتك.",
+          title: "خدماتنا.",
+          sub: "ثلاث طرق نعتني بها بشقتك، وبكل من يقيم فيها.",
           advisory: {
             name: "استشارات الخبراء",
             title: "نقدّم لك مراجعة خبير لشقتك.",
@@ -1368,6 +1392,7 @@ window.MJ_IMAGES = {
             ],
             link: "اعرف المزيد",
             report: "مراجعة الخبير",
+            imgAlt: "مدخل مبنى سكني في الرياض",
             score: "تقييم المبنى",
             criteria: "14 معياراً، من 100 نقطة",
             working: "نقاط القوة",
@@ -1394,7 +1419,8 @@ window.MJ_IMAGES = {
               { a: "الأرباح المتوقعة", b: "18,400 ر.س" },
               { a: "التحويل القادم", b: "يوم 5" }
             ],
-            portalNote: "كل حجز من كل منصة، في مكان واحد."
+            portalNote: "كل حجز من كل منصة، في مكان واحد.",
+            imgAlt: "كرسي بجانب نافذة ليلاً، مع إطلالة على المدينة"
           },
           listing: {
             name: "العرض والتسويق",
@@ -4967,14 +4993,13 @@ window.MJ_IMAGES = {
   // Type scale (desktop / phone). Negative tracking is Latin-only.
   var H = {
     display: 'text-[40px] leading-[46px] min-[860px]:text-[64px] min-[860px]:leading-[70px] short:text-[34px]! short:leading-[40px]! font-semibold tracking-[-1.8px] rtl:tracking-normal text-balance',
-    big: 'text-[36px] leading-[44px] min-[860px]:text-[56px] min-[860px]:leading-[62px] font-semibold tracking-[-1.6px] rtl:tracking-normal text-balance',
+    big: 'text-[30px] leading-[38px] min-[860px]:text-[48px] min-[860px]:leading-[56px] font-semibold tracking-[-1.2px] rtl:tracking-normal text-balance',
     h1: 'text-[30px] leading-[38px] min-[860px]:text-[48px] min-[860px]:leading-[56px] font-semibold tracking-[-1.2px] rtl:tracking-normal text-balance',
     lead: 'text-[18px] leading-[28px] min-[860px]:text-[19px] min-[860px]:leading-[30px]',
   };
 
   // Dark overlay behind text on photos (darkest where the text sits).
-  var SHADE =
-    'absolute inset-0 bg-[linear-gradient(15deg,rgba(6,34,31,0.92)_0%,rgba(6,34,31,0.55)_45%,rgba(6,34,31,0)_80%)] rtl:bg-[linear-gradient(-15deg,rgba(6,34,31,0.92)_0%,rgba(6,34,31,0.55)_45%,rgba(6,34,31,0)_80%)]';
+  var SHADE = 'mjx-hero-shade'; // same neutral shade on every photo hero
 
   function img(src, alt, cls, eager) {
     return html`<img src="${src}" alt="${alt}" ${eager ? raw('fetchpriority="high"') : raw('loading="lazy"')} decoding="async" draggable="false" class="${cls}">`;
@@ -5243,61 +5268,59 @@ window.MJ_IMAGES = {
 
   function serviceText(c, extra) {
     return html`<div class="flex flex-col gap-6">
-      <h3 class="${H.h1}">${c.name}</h3>
+      <h3 class="mjx-svc-name">${c.name}</h3>
       <p class="mjx-svc-lead">${c.title}</p>
       <p class="${H.lead + ' text-mj-muted max-w-[520px]'}">${c.sub}</p>
       ${extra}
     </div>`;
   }
 
-  /** The expert review report, as an owner receives it. */
+  /** The expert review, set as an open summary under the building photo: no card, one colour. */
   function report(c, on) {
-    var deg = Math.round(SCORE * 3.6);
     return html`<div data-key="report" class="mjx-report">
-      <p class="text-sm font-semibold text-mj-purple-ink">${c.report}</p>
-      <div class="flex flex-col min-[400px]:flex-row items-start min-[400px]:items-center gap-5 min-[400px]:gap-6">
-        <div class="mj-dial w-[136px] h-[136px] rounded-full shrink-0 flex items-center justify-center" style="${'--mj-deg: ' + (on ? deg : 0) + 'deg'}">
-          <div class="w-[116px] h-[116px] rounded-full bg-mj-surface flex flex-col items-center justify-center">
-            <p class="text-[40px] leading-10 font-bold text-mj-purple-deep tabular-nums"><span data-count="${SCORE}">${on ? SCORE : 0}</span></p>
-            <p class="text-[13px] text-mj-muted" dir="ltr">/ 100</p>
-          </div>
-        </div>
+      <div class="mjx-report-score">
+        <p class="mjx-report-n" dir="ltr"><span data-count="${SCORE}">${on ? SCORE : 0}</span><span class="mjx-report-of">/100</span></p>
         <div>
-          <p class="text-lg font-semibold">${c.score}</p>
-          <p class="text-[15px] leading-[22px] text-mj-muted">${c.criteria}</p>
+          <p class="font-semibold">${c.score}</p>
+          <p class="text-[15px] text-mj-muted">${c.criteria}</p>
         </div>
       </div>
-      <div class="grid grid-cols-2 gap-4 pt-5 border-t border-mj-line">
-        <div class="flex flex-col gap-2">
-          <p class="text-[13px] font-semibold text-mj-teal-ink">${c.working}</p>
+      <div class="mjx-meter" aria-hidden="true"><span style="${'width:' + (on ? SCORE : 0) + '%'}"></span></div>
+      <div class="mjx-report-cols">
+        <div>
+          <p class="mjx-report-h">${c.working}</p>
           ${c.workingItems.map(function (x) {
-            return html`<p class="text-[15px]">${x}</p>`;
+            return html`<p>${x}</p>`;
           })}
         </div>
-        <div class="flex flex-col gap-2">
-          <p class="text-[13px] font-semibold text-mj-gold-ink">${c.improve}</p>
+        <div>
+          <p class="mjx-report-h">${c.improve}</p>
           ${c.improveItems.map(function (x) {
-            return html`<p class="text-[15px]">${x}</p>`;
+            return html`<p>${x}</p>`;
           })}
         </div>
       </div>
     </div>`;
   }
 
-  /** A phone showing the Owner Portal overview. */
+  // Unsplash License photo (unsplash.com/photos/_69P2RNNGas), until our own shoot is ready.
+  var STAGE_SRC = 'https://images.unsplash.com/photo-1721301856985-8139ee289052?auto=format&fit=crop&q=80';
+  function STAGE_IMG(alt) {
+    return '<img class="absolute inset-0 w-full h-full object-cover" alt="' + MJ.esc(alt) + '" loading="lazy" decoding="async" src="' + STAGE_SRC + '&w=900" srcset="' + STAGE_SRC + '&w=600 600w, ' + STAGE_SRC + '&w=900 900w, ' + STAGE_SRC + '&w=1300 1300w" sizes="(min-width:860px) 560px, 100vw">';
+  }
+
+  /** The Owner Portal on a phone, shown over a photo of the apartment it runs. */
   function portal(c) {
-    return html`<div class="flex justify-center">
-      <div class="mj-float w-[300px] max-w-full rounded-[40px] bg-[#1B1F1E] p-3 shadow-[0_40px_80px_rgba(11,79,71,0.3)]">
-        <div class="rounded-[30px] bg-mj-bg text-mj-ink px-5 py-7 flex flex-col gap-4 min-h-[520px]">
-          <p class="text-[13px] text-mj-muted">${c.portal}</p>
-          <p class="text-[22px] leading-7 font-semibold">${c.portalTitle}</p>
-          <div class="flex flex-col">
-            ${c.portalRows.map(function (r, i) {
-              return html`<p data-key="${'r' + i}" class="flex justify-between gap-3 text-sm py-3 border-t border-mj-line"><span>${r.a}</span><span class="font-semibold text-end" dir="auto">${r.b}</span></p>`;
-            })}
-          </div>
-          <p class="text-[13px] leading-[19px] text-mj-muted pt-1">${c.portalNote}</p>
+    return html`<div class="mjx-device">
+      <div class="mjx-device-screen">
+        <p class="text-[13px] text-mj-muted">${c.portal}</p>
+        <p class="text-[21px] leading-7 font-semibold">${c.portalTitle}</p>
+        <div class="flex flex-col">
+          ${c.portalRows.map(function (r, i) {
+            return html`<p data-key="${'r' + i}" class="flex justify-between gap-3 text-sm py-3 border-t border-mj-line"><span>${r.a}</span><span class="font-semibold text-end" dir="auto">${r.b}</span></p>`;
+          })}
         </div>
+        <p class="text-[13px] leading-[19px] text-mj-muted">${c.portalNote}</p>
       </div>
     </div>`;
   }
@@ -5308,26 +5331,41 @@ window.MJ_IMAGES = {
     var m = c.manage;
     var l = c.listing;
     return html`<section data-key="services" class="${SEC}">
-      <div class="${WRAP + ' mjx-svcs'}">
-        <h2 class="${H.big}">${c.title}</h2>
+      <div class="${WRAP}">
+        <header class="mjx-sec-head">
+          <h2 class="${H.big}">${c.title}</h2>
+          <p class="${H.lead + ' text-mj-muted'}">${c.sub}</p>
+        </header>
+        <div class="mjx-svcs">
+          <div data-key="svc-advisory" class="mjx-svc">
+            ${serviceText(a, html`${points(a.points)}<button type="button" data-click="owner:go" data-page="how" class="mj-link self-start">${a.link}</button>`)}
+            <div class="mjx-svc-visual">
+              <div class="mj-zoom mjx-photo mjx-photo-wide">${U.img(IMG.entrance, a.imgAlt, 'absolute inset-0 w-full h-full object-cover')}</div>
+              ${report(a, s.scoreOn)}
+            </div>
+          </div>
 
-        <div data-key="svc-advisory" class="mjx-svc">
-          ${serviceText(a, html`${points(a.points)}<button type="button" data-click="owner:go" data-page="how" class="mj-link self-start">${a.link}</button>`)}
-          <div class="mjx-svc-visual mjx-sand">${report(a, s.scoreOn)}</div>
-        </div>
+          <div data-key="svc-manage" class="mjx-svc mjx-flip">
+            ${serviceText(m, points(m.points))}
+            <div class="mjx-svc-visual">
+              <div class="mjx-photo mjx-stage">
+                ${MJ.raw(STAGE_IMG(m.imgAlt))}
+                <div aria-hidden="true" class="mjx-stage-shade"></div>
+                ${portal(m)}
+              </div>
+            </div>
+          </div>
 
-        <div data-key="svc-manage" class="mjx-svc mjx-flip">
-          ${serviceText(m, points(m.points))}
-          <div class="mjx-svc-visual mjx-mint">${portal(m)}</div>
-        </div>
-
-        <div data-key="svc-listing" class="mjx-svc">
-          ${serviceText(l, html`<ul class="mjx-channels" aria-label="${l.name}">
-            ${l.channels.map(function (ch) {
-              return html`<li>${ch}</li>`;
-            })}
-          </ul>`)}
-          <div class="mj-arch mj-zoom mjx-photo">${U.img(IMG.main, l.imgAlt, 'absolute inset-0 w-full h-full object-cover')}</div>
+          <div data-key="svc-listing" class="mjx-svc">
+            ${serviceText(l, html`<ul class="mjx-channels" aria-label="${l.name}">
+              ${l.channels.map(function (ch) {
+                return html`<li>${ch}</li>`;
+              })}
+            </ul>`)}
+            <div class="mjx-svc-visual">
+              <div class="mj-zoom mjx-photo">${U.img(IMG.main, l.imgAlt, 'absolute inset-0 w-full h-full object-cover')}</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>`;
@@ -5336,19 +5374,19 @@ window.MJ_IMAGES = {
   function impact(t, s) {
     var c = t.home.impact;
     var on = s.impactOn;
-    return html`<section data-key="impact" class="${'bg-[#5E3672] text-white ' + SEC}">
+    return html`<section data-key="impact" class="${'bg-mj-night text-white ' + SEC}">
       <div class="${WRAP + ' flex flex-col gap-14'}">
-        <h2 class="${H.h1}">${c.title}</h2>
+        <h2 class="${H.big}">${c.title}</h2>
         <div data-key="impact-figures" class="mjx-stats">
           ${c.stats.map(function (st, i) {
             var decimals = String(st.value).indexOf('.') > -1 ? 1 : 0;
             return html`<div data-key="${'s' + i}" class="mjx-stat">
-              <p class="mjx-stat-n" dir="${t === MJ.data.COPY.ar ? 'rtl' : 'ltr'}">${st.prefix || ''}<span data-count="${st.value}" data-decimals="${decimals}">${on ? st.value : 0}</span>${st.suffix}</p>
-              <p class="text-[17px] leading-6 text-[#E3D7EB] mt-3">${st.label}</p>
+              <p class="mjx-stat-n text-[#E8C57E]" dir="${t === MJ.data.COPY.ar ? 'rtl' : 'ltr'}">${st.prefix || ''}<span data-count="${st.value}" data-decimals="${decimals}">${on ? st.value : 0}</span>${st.suffix}</p>
+              <p class="text-[17px] leading-6 text-[#C9CFCC] mt-3">${st.label}</p>
             </div>`;
           })}
         </div>
-        <p class="text-lg leading-7 text-[#E3D7EB] max-w-[760px]">${c.clients}</p>
+        <p class="text-lg leading-7 text-[#C9CFCC] max-w-[760px]">${c.clients}</p>
       </div>
     </section>`;
   }
@@ -5357,7 +5395,7 @@ window.MJ_IMAGES = {
     var c = t.home.voices;
     return html`<section data-key="voices" class="${SEC}">
       <div class="${WRAP + ' flex flex-col gap-14'}">
-        <h2 class="${H.h1}">${c.title}</h2>
+        <h2 class="${H.big}">${c.title}</h2>
         <div class="mjx-quotes">
           ${c.items.map(function (q, i) {
             return html`<figure data-key="${'q' + i}" class="mjx-quote">
@@ -5481,36 +5519,36 @@ window.MJ_IMAGES = {
 
   function howReview(t) {
     var c = t.how.review;
-    return html`<section id="how-review" data-key="review" class="${'scroll-mt-[72px] bg-[#5E3672] text-white overflow-hidden ' + SEC}">
+    return html`<section id="how-review" data-key="review" class="${'scroll-mt-[72px] overflow-hidden ' + SEC}">
       <div class="${WRAP + ' flex flex-col min-[860px]:flex-row gap-12 min-[860px]:gap-20 min-[860px]:items-center'}">
         <div class="flex-1 flex flex-col gap-10">
           <div class="flex flex-col gap-4">
             <h2 class="${H.big}">${c.title}</h2>
-            <p class="text-lg leading-7 text-[#E3D7EB] max-w-[520px]">${c.sub}</p>
+            <p class="text-lg leading-7 text-mj-muted max-w-[520px]">${c.sub}</p>
           </div>
           <div class="grid grid-cols-1 min-[560px]:grid-cols-2 gap-8">
             ${c.items.map(function (it, i) {
               return html`<div data-key="${'i' + i}" class="flex gap-4">
                 <div>
                   <p class="text-[19px] font-semibold">${it.t}</p>
-                  <p class="text-[15px] leading-[22px] text-[#E3D7EB] mt-1">${it.x}</p>
+                  <p class="text-[15px] leading-[22px] text-mj-muted mt-1">${it.x}</p>
                 </div>
               </div>`;
             })}
           </div>
         </div>
         <div class="w-full min-[860px]:w-[420px] min-[860px]:shrink-0">
-          <div class="mj-float bg-mj-surface text-mj-ink rounded-2xl p-7 min-[860px]:p-8 flex flex-col gap-5 shadow-[0_40px_80px_rgba(0,0,0,0.35)]">
+          <div class="flex flex-col gap-5">
             <div class="flex justify-between items-center gap-3">
-              <p class="text-sm font-semibold text-mj-purple-ink">${c.report}</p>
+              <p class="text-sm font-semibold text-mj-muted">${c.report}</p>
             </div>
-            <p class="text-[64px] leading-[64px] font-bold text-mj-purple-deep"><span dir="ltr">82<span class="text-[20px] text-mj-muted font-medium"> / 100</span></span></p>
+            <p class="mjx-report-n"><span dir="ltr">82<span class="text-[20px] text-mj-muted font-medium"> / 100</span></span></p>
             <div class="flex flex-col">
               ${c.rows.map(function (r, i) {
-                return html`<p data-key="${'row' + i}" class="flex justify-between gap-4 text-[15px] py-2.5 border-t border-mj-line"><span>${r.a}</span><span class="${'font-semibold ' + (r.good ? 'text-mj-teal-ink' : 'text-mj-gold-ink')}">${r.b}</span></p>`;
+                return html`<p data-key="${'row' + i}" class="flex justify-between gap-4 text-[15px] py-2.5 border-t border-mj-line"><span>${r.a}</span><span class="${'font-semibold ' + (r.good ? 'text-mj-ink' : 'text-mj-muted')}">${r.b}</span></p>`;
               })}
             </div>
-            <p class="text-sm leading-[21px] text-mj-muted bg-mj-lilac rounded-lg px-3.5 py-3">${c.note}</p>
+            <p class="text-sm leading-[21px] text-mj-muted pt-4 border-t border-mj-line">${c.note}</p>
           </div>
         </div>
       </div>
@@ -5596,7 +5634,7 @@ window.MJ_IMAGES = {
           <div role="tablist" aria-label="${c.tabsLabel}" aria-orientation="vertical" class="flex flex-col border-t border-mj-mint-line">
             ${c.tabs.map(function (tb, i) {
               var on = i === s.tab;
-              return html`<button type="button" role="tab" data-key="${'t' + i}" aria-selected="${on ? 'true' : 'false'}" tabindex="${on ? '0' : '-1'}" data-click="how:tab" data-tab="${i}" class="${'w-full flex items-center px-5 py-4 border-b border-mj-line border-s-[3px] text-start text-[18px] font-semibold cursor-pointer transition-colors ' + (on ? 'border-s-mj-teal-ink bg-mj-surface text-mj-ink' : 'border-s-transparent text-mj-ink3 hover:bg-mj-sand')}">${tb.label}</button>`;
+              return html`<button type="button" role="tab" data-key="${'t' + i}" aria-selected="${on ? 'true' : 'false'}" tabindex="${on ? '0' : '-1'}" data-click="how:tab" data-tab="${i}" class="${'w-full flex items-center px-5 py-4 border-b border-mj-line border-s-[3px] text-start text-[18px] font-semibold cursor-pointer transition-colors ' + (on ? 'border-s-mj-teal-ink text-mj-ink' : 'border-s-transparent text-mj-ink3 hover:bg-mj-sand')}">${tb.label}</button>`;
             })}
           </div>
         </div>
