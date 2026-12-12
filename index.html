@@ -9960,6 +9960,12 @@ window.MJ_IMAGES = {
   // so the page's own re-renders never reset them.
   var root = document.documentElement, raf = 0, lastY = scrollY, upD = 0, downD = 0;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // The site always opens at the top: drop a leftover service anchor (#svc-...) from an earlier visit
+  if (/^#svc-/.test(location.hash)) {
+    history.replaceState(null, '', location.pathname + location.search);
+    scrollTo(0, 0);
+    addEventListener('load', function () { scrollTo(0, 0); });
+  }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var fine = window.matchMedia('(pointer: fine)');
   function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
@@ -10005,6 +10011,14 @@ window.MJ_IMAGES = {
     root.style.setProperty('--hv-my', (e.clientY / innerHeight - .5).toFixed(3));
   }, { passive: true });
   document.addEventListener('click', function (e) {
+    var panel = e.target.closest('a.hv-panel');
+    if (panel) {
+      // scroll to the service without writing #svc-... into the address
+      e.preventDefault();
+      var tg = document.querySelector(panel.getAttribute('href'));
+      if (tg) window.scrollTo({ top: tg.getBoundingClientRect().top + scrollY - 90, behavior: reduce.matches ? 'auto' : 'smooth' });
+      return;
+    }
     var next = e.target.closest('[data-hv-next]');
     if (next) {
       var hero = next.closest('[data-hv]');
