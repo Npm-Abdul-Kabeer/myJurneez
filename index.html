@@ -354,8 +354,490 @@ body{font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-render
   .mj-zoom:hover img{transform:scale(1.03)}
 }
 </style>
-  </head>
-  <body class="bg-mj-bg text-mj-ink antialiased selection:bg-[#12786C] selection:text-white">
+  <style id="hero-lab">
+/* ===== HERO LAB ===== */
+:root{--hv-p:0;--hv-e:0;--hv-mx:0;--hv-my:0;--hv-ease:cubic-bezier(.2,.8,.2,1)}
+.hv{position:relative;isolation:isolate}
+.hv h1>span,.hv p:not(.hv-in){animation:none!important}
+.hv-title{font-weight:600;letter-spacing:-.04em!important;font-size:46px;line-height:1.02;margin:0}
+@media (min-width:860px){.hv-title{font-size:80px}}
+@media (min-width:1280px){.hv-title{font-size:92px}}
+[dir=rtl] .hv-title{letter-spacing:0!important;line-height:1.32}
+.hv-line{display:block}
+.hv-gold{color:#E8C57E}.hv-teal{color:#12786C}
+.hv-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em .1em;margin:0 -.04em -.1em}
+.hv-w>span{display:inline-block}
+.hv-sub{font-size:19px;line-height:30px;max-width:560px;margin:0;font-weight:400}
+@media (min-width:860px){.hv-sub{font-size:22px;line-height:34px}}
+.hv-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px}
+@media (prefers-reduced-motion:no-preference){
+  .hv-w>span{animation:hvRise 1.1s var(--hv-ease) both;animation-delay:calc(.12s + var(--i) * .075s + var(--hvx, 0s))}
+  .hv .hv-in{animation:hvIn 1s var(--hv-ease) both;animation-delay:calc(var(--d,.5s) + var(--hvx, 0s))}
+}
+@keyframes hvRise{from{transform:translateY(108%) rotate(2deg)}to{transform:none}}
+@keyframes hvIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Buttons: depth, a light sheen that passes on hover, a soft teal glow */
+.hv-cta.mj-btn{position:relative;overflow:hidden;min-height:56px;padding:0 34px;font-size:17px;letter-spacing:.005em;color:#fff!important;
+  background:linear-gradient(180deg,#178e80 0%,#12786C 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 14px 34px -14px rgba(18,120,108,.85)!important;
+  transition:transform .45s var(--hv-ease),box-shadow .45s var(--hv-ease),filter .3s!important}
+.hv-cta.mj-btn::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%)}
+.hv-cta.mj-btn:hover{transform:translateY(-2px)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 22px 44px -14px rgba(18,120,108,.95),0 0 0 6px rgba(18,120,108,.16)!important}
+.hv-cta.mj-btn:hover::after{transform:translateX(120%);transition:transform .9s var(--hv-ease)}
+.hv-cta.mj-btn:active{transform:translateY(0) scale(.98)!important}
+.hv-link{position:relative;display:inline-flex;align-items:center;min-height:48px;font-size:17px;font-weight:600;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.hv-link::after{content:"";position:absolute;inset-inline:0;bottom:11px;height:1.5px;background:currentColor;transform-origin:right}
+.hv-link:hover::after{animation:hvLine .75s cubic-bezier(.6,0,.2,1)}
+[dir=rtl] .hv-link::after{transform-origin:left}
+@keyframes hvLine{0%{transform:scaleX(1);transform-origin:right}48%{transform:scaleX(0);transform-origin:right}52%{transform:scaleX(0);transform-origin:left}100%{transform:scaleX(1);transform-origin:left}}
+.hv-link:focus-visible{outline:3px solid rgba(232,197,126,.8);outline-offset:4px;border-radius:4px}
+
+/* Header floats over the photo while the hero fills the screen */
+header.sticky{transition:background-color .45s,border-color .45s,backdrop-filter .45s}
+html.hv-top header.sticky{background:transparent!important;border-bottom-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.hv-top header.sticky :is(a,button,span):not(.mj-btn){color:#fff!important}
+html.hv-top header.sticky img{filter:brightness(0) invert(1)}
+
+/* ---------- 1 · Cinematic ---------- */
+.hv1{min-height:100svh;margin-top:-64px;display:flex;align-items:flex-end;color:#fff;overflow:clip;background:#0c100f}
+.hv1-media{position:absolute;inset:0;z-index:-1;overflow:hidden;transform-origin:50% 0;
+  transform:scale(calc(1 - var(--hv-p) * .07));border-radius:calc(var(--hv-p) * 32px)}
+.hv1-media img,.hv1-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv1-video{transform:scale(1.04)}
+.hv1-shade{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(8,12,11,.6) 0%,rgba(8,12,11,0) 26%,rgba(8,12,11,.12) 48%,rgba(8,12,11,.86) 100%),
+  linear-gradient(90deg,rgba(8,12,11,.55) 0%,rgba(8,12,11,0) 60%)}
+[dir=rtl] .hv1-shade{background:linear-gradient(180deg,rgba(8,12,11,.6) 0%,rgba(8,12,11,0) 26%,rgba(8,12,11,.12) 48%,rgba(8,12,11,.86) 100%),linear-gradient(270deg,rgba(8,12,11,.55) 0%,rgba(8,12,11,0) 60%)}
+.hv1-inner{padding-top:170px;padding-bottom:40px;display:flex;flex-direction:column;gap:26px;
+  transform:translateY(calc(var(--hv-p) * -70px));opacity:calc(1 - var(--hv-p) * 1.5)}
+.hv1-rule{height:1px;width:min(440px,62%);background:linear-gradient(90deg,#E8C57E,rgba(232,197,126,0));transform-origin:left}
+[dir=rtl] .hv1-rule{background:linear-gradient(270deg,#E8C57E,rgba(232,197,126,0));transform-origin:right}
+.hv1-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;color:rgba(255,255,255,.78)}
+.hv1-foot p{margin:0}.hv1-foot-k{color:#E8C57E;font-weight:600;margin-inline-end:10px}
+.hv-scroll{display:inline-flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
+.hv-scroll i{position:relative;display:block;width:1px;height:40px;background:rgba(255,255,255,.25);overflow:hidden}
+.hv-scroll i::after{content:"";position:absolute;left:0;top:0;width:1px;height:16px;background:#fff}
+@media (prefers-reduced-motion:no-preference){
+  .hv1-rule{animation:hvDraw 1.4s var(--hv-ease) .7s both}
+  .hv-scroll i::after{animation:hvDrip 2.2s cubic-bezier(.6,0,.3,1) infinite}
+  .hv1-still{animation:mjxSettle 2.4s var(--hv-ease) both}
+}
+@media (prefers-reduced-motion:reduce){.hv1-video{display:none}}
+@media (max-width:700px){.hv1-foot p{display:none}.hv1-foot{justify-content:flex-end}}
+@keyframes hvDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes hvDrip{0%{transform:translateY(-16px)}100%{transform:translateY(40px)}}
+
+/* ---------- 2 · Signature arch ---------- */
+.hv2{height:210svh;background:#FAF8F5;color:#1B1F1E;
+  --k:clamp(0, (var(--hv-e) - .28) * 4, 1);
+  --aw:min(230px,36vw);--top:54%}
+@media (max-width:859px){.hv2{height:170svh;--top:60%}}
+.hv2-stick{position:sticky;top:64px;height:calc(100svh - 64px);overflow:clip;display:flex;align-items:flex-start}
+.hv2-frame{position:absolute;inset:0;
+  clip-path:inset(calc((1 - var(--hv-e)) * var(--top)) calc((1 - var(--hv-e)) * (50% - var(--aw))) 0 calc((1 - var(--hv-e)) * (50% - var(--aw))) round calc((1 - var(--hv-e)) * var(--aw)) calc((1 - var(--hv-e)) * var(--aw)) 0 0)}
+.hv2-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.18 - var(--hv-e) * .18))}
+.hv2-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,11,.7),rgba(8,12,11,.25) 60%,rgba(8,12,11,.5));opacity:var(--k)}
+.hv2-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px;padding-top:clamp(28px,7vh,84px);
+  color:color-mix(in srgb,#fff calc(var(--k) * 100%),#1B1F1E)}
+.hv2-head .hv-teal{color:color-mix(in srgb,#E8C57E calc(var(--k) * 100%),#12786C)}
+.hv2-sub{margin-inline:auto;color:color-mix(in srgb,rgba(255,255,255,.88) calc(var(--k) * 100%),#4A4E4B)}
+.hv2 .hv-actions{justify-content:center}
+@media (prefers-reduced-motion:no-preference){.hv2-frame{animation:hvArch 1.4s var(--hv-ease) .35s both}}
+@keyframes hvArch{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){.hv2{height:auto}.hv2-stick{position:relative;top:0}}
+
+/* ---------- 3 · Hosting, live ---------- */
+.hv3{min-height:100svh;margin-top:-64px;display:flex;align-items:center;color:#fff;overflow:clip;background:#0c100f}
+.hv3-media{position:absolute;inset:-24px;z-index:-1}
+.hv3-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.06) translate(calc(var(--hv-mx) * -16px),calc(var(--hv-my) * -12px));transition:transform 1.2s var(--hv-ease)}
+.hv3-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,11,.55),rgba(8,12,11,.15) 35%,rgba(8,12,11,.75)),linear-gradient(90deg,rgba(8,12,11,.7),rgba(8,12,11,.1) 70%)}
+[dir=rtl] .hv3-shade{background:linear-gradient(180deg,rgba(8,12,11,.55),rgba(8,12,11,.15) 35%,rgba(8,12,11,.75)),linear-gradient(270deg,rgba(8,12,11,.7),rgba(8,12,11,.1) 70%)}
+.hv3-grid{display:grid;gap:48px;padding-top:150px;padding-bottom:80px;align-items:center}
+@media (min-width:960px){.hv3-grid{grid-template-columns:1.2fr .8fr;gap:64px}}
+.hv3-copy{display:flex;flex-direction:column;gap:26px}
+.hv3-side{transform:translate(calc(var(--hv-mx) * 12px),calc(var(--hv-my) * 10px));transition:transform 1.2s var(--hv-ease)}
+.hv3-live{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+[dir=rtl] .hv3-live{letter-spacing:0}
+.hv3-live i{width:8px;height:8px;border-radius:50%;background:#5FD3B4;box-shadow:0 0 0 0 rgba(95,211,180,.6);animation:hvPulse 2s infinite}
+.hv3-stack{position:relative;height:300px}
+.hv3-card{position:absolute;inset-inline:0;top:50%;margin-top:-38px;height:76px;display:flex;align-items:center;gap:14px;padding:0 18px;border-radius:16px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 24px 50px -24px rgba(0,0,0,.6);opacity:0}
+.hv3-card:nth-child(1){opacity:.55;transform:translateY(-96px) scale(.96)}
+.hv3-card:nth-child(2){opacity:1}
+.hv3-card:nth-child(3){opacity:1;transform:translateY(96px)}
+.hv3-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(232,197,126,.16);color:#E8C57E}
+.hv3-ic svg{width:22px;height:22px}
+.hv3-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hv3-tx b{font-size:16px;font-weight:600}.hv3-tx small{font-size:14px;color:rgba(255,255,255,.75);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv3-now{margin-inline-start:auto;font-size:14px;color:rgba(255,255,255,.6)}
+.hv3-note{margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.55)}
+@media (prefers-reduced-motion:no-preference){
+  .hv3-card{animation:hvCard 12s var(--hv-ease) infinite;animation-delay:calc((3 - var(--c)) * -3s)}
+}
+@keyframes hvCard{
+  0%{opacity:0;transform:translateY(150px) scale(.94)}
+  6%,25%{opacity:1;transform:translateY(96px) scale(1)}
+  31%,50%{opacity:1;transform:translateY(0) scale(1)}
+  56%,75%{opacity:.5;transform:translateY(-96px) scale(.96)}
+  81%,100%{opacity:0;transform:translateY(-150px) scale(.92)}}
+@keyframes hvPulse{0%{box-shadow:0 0 0 0 rgba(95,211,180,.55)}70%{box-shadow:0 0 0 10px rgba(95,211,180,0)}100%{box-shadow:0 0 0 0 rgba(95,211,180,0)}}
+@media (max-width:959px){.hv3-stack{height:250px}.hv3-grid{padding-top:120px}}
+
+/* ---------- 4 · Editorial ---------- */
+.hv4{background:#FAF8F5;color:#1B1F1E;overflow:clip}
+.hv4-grid{display:grid;gap:40px;padding-top:48px;padding-bottom:72px;align-items:center;min-height:calc(100svh - 64px)}
+@media (min-width:960px){.hv4-grid{grid-template-columns:1.08fr .92fr;gap:56px}}
+.hv4-copy{display:flex;flex-direction:column;gap:26px}
+.hv4-sub{color:#4A4E4B}
+.hv4-ticks{display:flex;gap:28px;list-style:none;margin:28px 0 0;padding:0;font-size:14px;color:#6B706C}
+.hv4-ticks li{position:relative;display:flex;gap:8px;padding-bottom:12px;min-width:110px}
+.hv4-ticks span{color:#12786C;font-weight:600}
+.hv4-ticks i{position:absolute;inset-inline:0;bottom:0;height:2px;background:#E6E0D6;overflow:hidden}
+.hv4-ticks i::after{content:"";position:absolute;inset:0;background:#12786C;transform:scaleX(0);transform-origin:left}
+[dir=rtl] .hv4-ticks i::after{transform-origin:right}
+.hv4-art{position:relative;height:min(76svh,700px);min-height:440px;
+  transform:translate(calc(var(--hv-mx) * -10px),calc(var(--hv-my) * -8px));transition:transform 1.2s var(--hv-ease)}
+.hv4-arch{position:absolute;inset-block:0;inset-inline-start:12%;inset-inline-end:0;border-radius:999px 999px 20px 20px;overflow:hidden;background:#E9E2D6}
+.hv4-slide{position:absolute;inset:0;opacity:0}
+.hv4-slide:first-child{opacity:1}
+.hv4-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hv4-badge{position:absolute;inset-inline-start:0;bottom:9%;width:136px;height:136px;border-radius:50%;background:#0B4F47;color:#E8C57E;display:grid;place-items:center;box-shadow:0 24px 50px -20px rgba(11,79,71,.6)}
+.hv4-badge svg{position:absolute;inset:0;width:100%;height:100%;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;fill:currentColor;font-weight:600}
+[dir=rtl] .hv4-badge svg{letter-spacing:0;font-size:13px}
+.hv4-badge-dot{width:10px;height:10px;border-radius:50%;background:#E8C57E}
+@media (prefers-reduced-motion:no-preference){
+  .hv4-arch{animation:hvOpen 1.5s cubic-bezier(.7,0,.2,1) .2s both}
+  .hv4-slide{animation:hvFade 18s linear infinite;animation-delay:calc(var(--s) * 6s)}
+  .hv4-slide:first-child{opacity:0}
+  .hv4-img{animation:hvKen 18s linear infinite;animation-delay:calc(var(--s) * 6s)}
+  .hv4-ticks i::after{animation:hvTick 18s linear infinite;animation-delay:calc(var(--s) * 6s)}
+  .hv4-badge svg{animation:hvSpin 36s linear infinite}
+  .hv4-badge{animation:hvIn 1s var(--hv-ease) 1.2s both}
+}
+@keyframes hvOpen{from{clip-path:inset(100% 0 0 0 round 999px 999px 20px 20px)}to{clip-path:inset(0 0 0 0 round 999px 999px 20px 20px)}}
+@keyframes hvFade{0%{opacity:0}4%,33.3%{opacity:1}38%,100%{opacity:0}}
+@keyframes hvKen{0%{transform:scale(1.14)}38%{transform:scale(1.02)}100%{transform:scale(1.02)}}
+@keyframes hvTick{0%{transform:scaleX(0)}33.3%{transform:scaleX(1)}33.4%,100%{transform:scaleX(0)}}
+@keyframes hvSpin{to{transform:rotate(360deg)}}
+@media (max-width:959px){.hv4-art{height:62svh;min-height:380px}.hv4-badge{width:104px;height:104px}.hv4-ticks{gap:16px}.hv4-ticks li{min-width:0}}
+</style>
+<style id="hero-lab-5">
+/* ===== Version 5: refined cinematic landing ===== */
+
+/* ---- Floating glass header ---- */
+header.sticky{background:transparent!important;border-bottom-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  padding:10px 12px 0;transition:transform .55s var(--hv-ease)!important}
+header.sticky>div:first-child{position:relative;height:60px;padding-inline:20px 10px;border-radius:18px;max-width:1240px;
+  background:color-mix(in srgb,var(--color-mj-bg) 80%,transparent);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 1px rgba(27,31,30,.07),0 14px 34px -18px rgba(27,31,30,.35);
+  transition:background-color .6s var(--hv-ease),box-shadow .6s var(--hv-ease),max-width .7s var(--hv-ease),padding .6s var(--hv-ease)}
+:root[data-theme=dark] header.sticky>div:first-child{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(255,255,255,.08),0 14px 34px -18px rgba(0,0,0,.7)}
+header.sticky [data-key=drawer]{margin-top:8px;border-radius:18px;border:0;box-shadow:0 0 0 1px rgba(27,31,30,.07),0 20px 40px -20px rgba(27,31,30,.35)}
+html.hv-top header.sticky>div:first-child{background:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,0),0 0 0 1px rgba(255,255,255,0),0 14px 34px -18px rgba(0,0,0,0);
+  -webkit-backdrop-filter:none;backdrop-filter:none;max-width:1320px}
+html.hv-hide:not(.hv-menu) header.sticky{transform:translateY(-120%)}
+header nav button{font-size:15px!important;padding:10px 2px!important}
+header nav button::before{content:"";position:absolute;inset-inline:0;bottom:4px;height:1.5px;background:currentColor;transform:scaleX(0);transition:transform .45s var(--hv-ease)}
+header nav button:hover::before{transform:scaleX(1)}
+header nav button[class*="after:"]::after{bottom:4px!important}
+
+/* Same premium button in the header and the rest of the landing page */
+header [data-key=demo].mj-btn,main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) section:not([data-hv]) .mj-btn-gold{position:relative;overflow:hidden;color:#fff!important;
+  background:linear-gradient(180deg,#178e80 0%,#12786C 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 28px -14px rgba(18,120,108,.85)!important;
+  transition:transform .45s var(--hv-ease),box-shadow .45s var(--hv-ease),opacity .3s,visibility .3s,translate .3s!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) section:not([data-hv]) .mj-btn-gold{min-height:56px;padding:0 34px;font-size:17px}
+header [data-key=demo].mj-btn{min-height:42px;padding:0 20px;font-size:15px}
+header [data-key=demo].mj-btn::after,main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) section:not([data-hv]) .mj-btn-gold::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%)}
+header [data-key=demo].mj-btn:hover,main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) section:not([data-hv]) .mj-btn-gold:hover{transform:translateY(-2px)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 20px 40px -14px rgba(18,120,108,.95),0 0 0 6px rgba(18,120,108,.15)!important}
+header [data-key=demo].mj-btn:hover::after,main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) section:not([data-hv]) .mj-btn-gold:hover::after{transform:translateX(120%);transition:transform .9s var(--hv-ease)}
+
+/* ---- Hero: the film opens out, stays put, and the page slides over it ---- */
+.hv5{position:sticky;top:0;z-index:0;margin-top:-70px;min-height:100svh}
+.hv5 .hv1-media{transform:scale(calc(1 - var(--hv-p) * .14));border-radius:calc(var(--hv-p) * 56px);transform-origin:50% 35%}
+.hv5-dim{position:absolute;inset:0;background:#070a09;opacity:calc(var(--hv-p) * .75)}
+.hv5-inner{display:grid;gap:28px;padding-top:180px;padding-bottom:34px;
+  transform:translateY(calc(var(--hv-p) * -90px));opacity:calc(1 - var(--hv-p) * 1.6)}
+.hv5 .hv-title{font-size:clamp(54px,7.4vw,116px);line-height:.98}
+[dir=rtl] .hv5 .hv-title{line-height:1.28}
+.hv5-sub{color:rgba(255,255,255,.86)}
+@media (min-width:1024px){
+  .hv5-inner{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);column-gap:72px;row-gap:32px;align-items:end}
+  .hv5-inner .hv-title{grid-column:1;grid-row:1 / span 2}
+  .hv5-sub{grid-column:2;grid-row:1;font-size:21px;line-height:33px}
+  .hv5-inner .hv-actions{grid-column:2;grid-row:2;padding-bottom:10px}
+  .hv5-foot{grid-column:1 / -1}
+}
+.hv5-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16)}
+.hv5-channels{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;margin:0;font-size:15px;color:rgba(255,255,255,.72)}
+.hv5-channels span{color:#E8C57E;font-weight:600}
+.hv5-channels b{font-weight:600;color:rgba(255,255,255,.9)}
+.hv5-ctrl{display:flex;align-items:center;gap:10px;flex:none}
+.hv5-btn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:#fff;
+  background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;
+  transition:background-color .4s var(--hv-ease),color .4s var(--hv-ease),border-color .4s,transform .4s var(--hv-ease)}
+.hv5-btn svg{width:18px;height:18px}
+.hv5-next{width:60px;height:60px}.hv5-next svg{width:22px;height:22px}
+.hv5-btn:hover{background:#fff;color:#1B1F1E;border-color:#fff;transform:translateY(-2px)}
+.hv5-btn:focus-visible{outline:3px solid rgba(232,197,126,.85);outline-offset:3px}
+.hv5-i-play{display:none}
+html.hv-paused .hv5-i-play{display:block}html.hv-paused .hv5-i-pause{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .hv5 .hv1-media{animation:hvFrame 2s cubic-bezier(.7,0,.15,1) var(--hvx, 0s) both}
+  .hv5 .hv1-video,.hv5 .hv1-still{animation:hvSettle 2.8s cubic-bezier(.2,.8,.2,1) var(--hvx, 0s) both}
+  .hv5-next svg{animation:hvBob 2.4s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:reduce){.hv5-pause{display:none}}
+@keyframes hvFrame{from{clip-path:inset(10% 8% 10% 8% round 28px)}to{clip-path:inset(0 0 0 0 round 0)}}
+@keyframes hvSettle{from{transform:scale(1.22)}to{transform:scale(1.04)}}
+@keyframes hvBob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media (max-width:1023px){.hv5-inner{padding-top:150px}}
+@media (max-width:700px){.hv5-channels{display:none}.hv5-foot{justify-content:flex-end;margin-top:20px}.hv5-inner{gap:22px}}
+
+/* Sections slide up over the hero; the first one with soft rounded shoulders */
+@layer base{main:has(>[data-hv])>section:not([data-hv]){background-color:var(--color-mj-bg)}}
+main:has(>[data-hv])>section:not([data-hv]){position:relative;z-index:1}
+main>[data-hv]+section{border-radius:32px 32px 0 0;box-shadow:0 -30px 60px -24px rgba(0,0,0,.45)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main]))>[data-key=why]{border-radius:32px 32px 0 0;box-shadow:0 -30px 60px -24px rgba(0,0,0,.45)}
+
+/* ---- Bigger, calmer type on the landing page ---- */
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) section:not([data-hv]) h2{font-size:clamp(34px,4.3vw,60px)!important;line-height:1.06!important;letter-spacing:-.035em!important}
+[dir=rtl] main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) section:not([data-hv]) h2{line-height:1.35!important;letter-spacing:0!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-sec-head p,main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-why-top p:not(.mjx-stat-n),main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) [data-key=final-cta] p{font-size:20px!important;line-height:32px!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc-name{font-size:clamp(26px,2.6vw,36px)!important;line-height:1.15!important;letter-spacing:-.025em!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc-lead{font-size:19px!important;line-height:30px!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-stat-n{font-size:clamp(56px,6.6vw,96px)!important;line-height:1!important;font-weight:500!important;letter-spacing:-.045em!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-quote-text{font-size:20px!important;line-height:32px!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc-index a{transition:color .4s var(--hv-ease),padding .5s var(--hv-ease)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc-index a:hover{padding-inline-start:10px;color:#12786C}
+
+/* (reveals now run from lab5.js) */
+.hv5 .hv1-shade{background:
+  linear-gradient(180deg,rgba(8,12,11,.55) 0%,rgba(8,12,11,0) 22%,rgba(8,12,11,.2) 42%,rgba(8,12,11,.88) 100%),
+  radial-gradient(70% 60% at 80% 85%,rgba(8,12,11,.55),rgba(8,12,11,0) 70%),
+  linear-gradient(90deg,rgba(8,12,11,.5) 0%,rgba(8,12,11,0) 55%)}
+[dir=rtl] .hv5 .hv1-shade{background:
+  linear-gradient(180deg,rgba(8,12,11,.55) 0%,rgba(8,12,11,0) 22%,rgba(8,12,11,.2) 42%,rgba(8,12,11,.88) 100%),
+  radial-gradient(70% 60% at 20% 85%,rgba(8,12,11,.55),rgba(8,12,11,0) 70%),
+  linear-gradient(270deg,rgba(8,12,11,.5) 0%,rgba(8,12,11,0) 55%)}
+.hv5-sub{text-shadow:0 1px 24px rgba(0,0,0,.35)}
+.hv5{margin-top:-71px}
+/* ===== Pass 2: reveals support, layout and spacing ===== */
+/* Old scroll-scrubbed reveals off on this page; the new ones play once, in time */
+main :is(section:not([data-hv])>div>*,.mjx-row,.mjx-stat,.mjx-quote,.mjx-points li){animation:none!important}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  main :is(.mjx-photo,[data-key=final-cta]) > img{animation:hvDrift linear both!important;animation-timeline:view()!important;animation-range:cover 0% cover 100%!important}
+}}
+@keyframes hvDrift{from{transform:scale(1.2) translateY(-5%)}to{transform:scale(1.06) translateY(5%)}}
+
+/* The pinned film is hidden once it is far behind, so gaps show the page, not the video */
+html.hv-past .hv5{visibility:hidden}
+
+/* Rhythm: more air between sections */
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main]))>section:is([data-key=why],[data-key=services],[data-key=voices]){padding-block:clamp(88px,10vw,160px)!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-sec-head{max-width:760px;margin-bottom:clamp(56px,7vw,104px)}
+
+/* Why: two panels with depth */
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-why-top{align-items:end}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-compare{gap:20px}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-col{padding:clamp(28px,3.4vw,48px);border-radius:24px;transition:transform .6s var(--hv-ease),box-shadow .6s var(--hv-ease)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-col-own{background:color-mix(in srgb,var(--color-mj-bg) 55%,transparent);border-color:rgba(27,31,30,.08)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-col-mj{background:radial-gradient(120% 90% at 100% 0%,#17806f 0%,#0B4F47 55%,#093f39 100%);box-shadow:0 40px 80px -40px rgba(11,79,71,.65)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-col:hover{transform:translateY(-4px)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-col-h{font-size:20px!important;margin-bottom:12px}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-col li{font-size:17px;line-height:28px;padding:16px 0}
+
+/* Services: an index you want to touch, lines that draw in */
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc-index li{position:relative;border-top:0!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc-index li::before{content:"";position:absolute;inset-inline:0;top:0;height:1px;background:var(--color-mj-line);transform-origin:left}
+[dir=rtl] main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc-index li::before{transform-origin:right}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc-index a{font-size:19px;padding-block:20px}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svcs{gap:clamp(96px,12vw,176px)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc{gap:clamp(40px,8vw,120px)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc-visual{max-width:560px}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc-num{font-size:15px;letter-spacing:.12em;color:#12786C;font-weight:600}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-points li{font-size:17px;line-height:28px;padding:16px 0}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-photo{box-shadow:0 50px 90px -50px rgba(27,31,30,.55)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-photo>img{transition:scale 1.2s var(--hv-ease)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-photo:hover>img{scale:1.04}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-report{border-radius:24px;padding:clamp(28px,3.4vw,48px);box-shadow:0 40px 80px -48px rgba(27,31,30,.45)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-device{box-shadow:0 40px 80px -20px rgba(10,9,7,.55)}
+
+/* Numbers: a dark panel set into the page, huge figures, lines that draw */
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main]))>[data-key=impact]{margin-inline:clamp(8px,1.6vw,24px);border-radius:clamp(24px,2.6vw,36px);overflow:hidden;
+  padding-block:clamp(88px,9vw,148px)!important;background:radial-gradient(90% 120% at 0% 0%,#136b5f 0%,#0B4F47 50%,#083d37 100%)!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-stats{gap:clamp(32px,4vw,64px)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-stat{position:relative;border-top:0!important;padding-top:32px}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-stat::before{content:"";position:absolute;inset-inline:0;top:0;height:1px;background:rgba(232,197,126,.45);transform-origin:left}
+[dir=rtl] main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-stat::before{transform-origin:right}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-stat p:last-child{font-size:17px!important;line-height:26px;margin-top:14px!important}
+
+/* Voices: editorial quotes */
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-quotes{gap:clamp(32px,4vw,64px)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-quote{position:relative;border-top:0!important;padding-top:36px;gap:32px}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-quote::before{content:"";position:absolute;inset-inline:0;top:0;height:2px;background:#E8C57E;transform-origin:left}
+[dir=rtl] main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-quote::before{transform-origin:right}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-quote-text{font-size:21px!important;line-height:34px!important;font-weight:500;letter-spacing:-.01em}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-quote-text::before{content:"“";display:block;font-size:72px;line-height:.6;height:30px;color:#CC9630;font-weight:600}
+[dir=rtl] main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-quote-text::before{content:"”"}
+
+/* Closing call: a tall framed scene set into the page */
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main]))>[data-key=final-cta]{margin:clamp(8px,1.6vw,24px) clamp(8px,1.6vw,24px) clamp(24px,2.4vw,40px);border-radius:clamp(24px,2.6vw,36px)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) [data-key=final-cta]>div.relative{min-height:min(86svh,820px);justify-content:center;padding-block:120px!important;gap:28px!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) [data-key=final-cta] h2{font-size:clamp(40px,6vw,88px)!important;line-height:1.02!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) [data-key=final-cta] .mjx-cta-shade{background:radial-gradient(80% 70% at 50% 55%,rgba(6,34,31,.55),rgba(6,34,31,.88))!important}
+
+/* Footer columns get a little more air */
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) ~ footer{padding-top:24px}
+/* ===== Pass 3 ===== */
+/* Brand intro: the name rises, a gold line draws, then the curtain lifts onto the film */
+#hv-intro{display:none}
+html.hv-intro{--hvx:1.5s}
+html.hv-intro #hv-intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#0B4F47;color:#fff;pointer-events:none;
+  animation:hvIntroOut 1.05s cubic-bezier(.76,0,.24,1) 1.45s forwards}
+.hv-intro-mark{display:flex;flex-direction:column;align-items:center;gap:16px;animation:hvIntroMark 1.05s cubic-bezier(.76,0,.24,1) 1.45s forwards}
+.hv-intro-word{display:flex;overflow:hidden;font-size:clamp(46px,7vw,104px);font-weight:600;letter-spacing:-.045em;line-height:1.08;padding:0 .04em .1em}
+.hv-intro-word span{display:inline-block;transform:translateY(112%);animation:hvRise .95s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.08s + var(--i) * .045s)}
+.hv-intro-mark i{display:block;width:140px;height:1px;background:#E8C57E;transform:scaleX(0);animation:hvDraw .9s cubic-bezier(.2,.8,.2,1) .55s forwards}
+.hv-intro-mark small{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:#E8C57E;opacity:0;animation:hvFadeIn .7s ease .8s forwards}
+@keyframes hvIntroOut{0%{transform:translateY(0);border-radius:0}100%{transform:translateY(-100%);border-radius:0 0 50% 50% / 0 0 14% 14%;visibility:hidden}}
+@keyframes hvIntroMark{to{transform:translateY(-30vh);opacity:0}}
+@keyframes hvFadeIn{to{opacity:1}}
+@keyframes hvDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+html.hv-intro header.sticky>div:first-child{animation:hvDown 1s var(--hv-ease) calc(var(--hvx) + .7s) both}
+
+/* Hero foot: only the channels now */
+@media (max-width:700px){.hv5-foot{display:none}}
+
+/* "Book a Stay" over the film: glass, and readable on hover */
+html.hv-top header.sticky [data-switch]{border-color:rgba(255,255,255,.55)!important;background:rgba(255,255,255,.06)}
+html.hv-top header.sticky [data-switch]:hover{background:#fff!important;border-color:#fff!important}
+html.hv-top header.sticky [data-switch]:hover,html.hv-top header.sticky [data-switch]:hover *{color:#1B1F1E!important}
+header [data-switch]{transition:background-color .35s,border-color .35s,color .35s!important}
+
+/* One rhythm between sections */
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main]))>section:is([data-key=why],[data-key=services],[data-key=voices]){padding-block:clamp(80px,9vw,136px)!important}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main]))>[data-key=impact]{padding-block:clamp(80px,8vw,128px)!important}
+
+/* Services index: three tall photo panels that open on hover */
+.hv-panels{display:flex;gap:14px;height:clamp(460px,58vh,600px);margin:0 0 clamp(64px,7vw,112px)}
+.hv-panel{position:relative;flex:1 1 0;min-width:0;border-radius:28px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;
+  box-shadow:0 40px 80px -50px rgba(27,31,30,.6);transition:flex-grow .9s cubic-bezier(.65,0,.15,1)}
+@media (hover:hover) and (min-width:860px){
+  .hv-panels:hover .hv-panel{flex-grow:.75}
+  .hv-panels .hv-panel:hover,.hv-panels .hv-panel:focus-visible{flex-grow:2.1}
+}
+.hv-panel:focus-visible{outline:3px solid #12786C;outline-offset:4px}
+.hv-panel-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.1);transition:transform 1.6s var(--hv-ease)}
+.hv-panel:hover .hv-panel-img{transform:scale(1.01)}
+.hv-panel-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,12,11,.35) 0%,rgba(8,12,11,0) 30%,rgba(8,12,11,.15) 55%,rgba(8,12,11,.86) 100%)}
+.hv-panel-n{position:absolute;top:22px;inset-inline-start:28px;font-size:clamp(64px,6.4vw,104px);font-weight:600;letter-spacing:-.05em;line-height:1;
+  color:transparent;-webkit-text-stroke:1.2px rgba(232,197,126,.95);transition:color .7s var(--hv-ease)}
+.hv-panel:hover .hv-panel-n{color:rgba(232,197,126,.95)}
+.hv-panel-body{position:absolute;inset-inline:28px;bottom:28px;display:flex;flex-direction:column;gap:12px}
+.hv-panel-name{font-size:clamp(22px,2vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.15;padding-bottom:14px;position:relative}
+.hv-panel-name::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:36px;height:1.5px;background:#E8C57E;transition:width .8s var(--hv-ease)}
+.hv-panel:hover .hv-panel-name::after{width:100%}
+.hv-panel-lead{font-size:16px;line-height:25px;color:rgba(255,255,255,.85);max-width:380px}
+@media (hover:hover) and (min-width:860px){
+  .hv-panel-lead{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .7s var(--hv-ease)}
+  .hv-panel:hover .hv-panel-lead,.hv-panel:focus-visible .hv-panel-lead{opacity:1;transform:none;transition-delay:.25s}
+}
+@media (max-width:859px){.hv-panels{flex-direction:column;height:auto}.hv-panel{flex:none;height:260px}}
+
+/* The three services as cards that stack as you scroll */
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc{background:var(--color-mj-surface);border-radius:clamp(24px,2.6vw,36px);padding:clamp(24px,4vw,56px);
+  box-shadow:0 0 0 1px rgba(27,31,30,.06),0 40px 90px -56px rgba(27,31,30,.5)}
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc-text{max-width:500px}
+@media (min-width:1024px) and (min-height:740px){
+  main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svcs{gap:clamp(48px,6vw,88px)}
+  main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc{position:sticky;top:calc(92px + var(--k,0) * 22px)}
+  main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc:nth-child(2){--k:1}
+  main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc:nth-child(3){--k:2}
+  main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc .mjx-photo:not(.mjx-stage){aspect-ratio:auto;height:min(560px,calc(100svh - 300px))}
+  main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) .mjx-svc .mjx-stage{min-height:min(560px,calc(100svh - 300px))}
+}
+/* ===== Pass 4: the same feel on every page ===== */
+/* Page heroes (How we work, About): full-height photo that opens on load, stays put, and the page slides over it */
+.hvp{position:sticky!important;top:0;z-index:0;margin-top:-71px;min-height:max(640px,94svh)!important;background:#070a09}
+.hvp>img{transform:scale(calc(1 - var(--hv-p) * .14));border-radius:calc(var(--hv-p) * 56px);transform-origin:50% 35%}
+.hvp::after{content:"";position:absolute;inset:0;z-index:1;background:#070a09;opacity:calc(var(--hv-p) * .75);pointer-events:none}
+.hvp>div.relative{z-index:2;padding-bottom:clamp(40px,6vw,88px)!important;transform:translateY(calc(var(--hv-p) * -90px));opacity:calc(1 - var(--hv-p) * 1.6)}
+.hvp h1{font-size:clamp(48px,6.6vw,104px)!important;line-height:1!important;letter-spacing:-.045em!important;max-width:980px!important}
+[dir=rtl] .hvp h1{line-height:1.3!important;letter-spacing:0!important}
+.hvp h1~p{font-size:clamp(18px,1.5vw,22px)!important;line-height:1.55!important;color:rgba(255,255,255,.86)!important;text-shadow:0 1px 24px rgba(0,0,0,.35)}
+.hvp nav{border-top-color:rgba(255,255,255,.18)!important}
+.hvp nav button span:last-child{font-size:clamp(17px,1.4vw,20px)!important}
+html.hv-past .hvp{visibility:hidden}
+@media (prefers-reduced-motion:no-preference){.hvp>img{animation:hvFrame 2s cubic-bezier(.7,0,.15,1) both}}
+
+/* Owner pages: one type scale and one rhythm */
+main:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main]))>section:not([data-hv]):not([data-key=final-cta]):not([data-key=contact-main]):not([data-key=contact-strip]){padding-block:clamp(80px,9vw,136px)}
+:is([data-key=q-hero],[data-key=contact-main]) h1{font-size:clamp(40px,5vw,72px)!important;line-height:1.04!important;letter-spacing:-.04em!important}
+[dir=rtl] :is([data-key=q-hero],[data-key=contact-main]) h1{line-height:1.35!important;letter-spacing:0!important}
+[data-key=q-hero]{padding-top:clamp(120px,12vw,180px)!important;padding-bottom:24px!important}
+
+/* Coloured bands become framed panels set into the page */
+main>section:is([data-key=vision],[data-key=milestones],[data-key=review],[data-key=contact-strip]):not([data-hv]+section){margin-inline:clamp(8px,1.6vw,24px);border-radius:clamp(24px,2.6vw,36px);overflow:hidden}
+main>section[data-key=review]{background:radial-gradient(90% 120% at 100% 0%,#7a4a92 0%,#5E3672 55%,#4b2a5c 100%)!important}
+main>section[data-key=vision]{background:radial-gradient(90% 120% at 0% 0%,#136b5f 0%,#0B4F47 50%,#083d37 100%)!important}
+main>section[data-key=milestones]{background:radial-gradient(90% 140% at 100% 100%,#7a4a92 0%,#5E3672 55%,#4b2a5c 100%)!important;margin-top:clamp(8px,1.6vw,24px)}
+
+/* Photos and cards: rounder, deeper, alive on hover */
+main .mj-zoom:not(.mj-arch){border-radius:24px}
+main .mj-zoom{box-shadow:0 40px 80px -50px rgba(27,31,30,.55)}
+main .mj-zoom img{transition:transform 1.2s var(--hv-ease)!important}
+main .mj-zoom:hover img{transform:scale(1.05)!important}
+main section:not([data-hv]) .mj-arch{box-shadow:0 50px 90px -50px rgba(27,31,30,.55)}
+
+/* FAQ list: calm rows that open with room */
+[data-key=q-list] details,[data-key=q-list] [data-key^=q]{transition:background-color .4s var(--hv-ease)}
+
+/* Contact: the form as a card */
+[data-key=contact-main] form{background:var(--color-mj-surface);border-radius:28px;padding:clamp(24px,3vw,44px);box-shadow:0 0 0 1px rgba(27,31,30,.06),0 40px 90px -56px rgba(27,31,30,.5)}
+main :is(input,select,textarea){transition:border-color .3s,box-shadow .3s!important}
+main :is(input,select,textarea):focus{box-shadow:0 0 0 4px rgba(18,120,108,.14)!important}
+
+/* Phone "Book a demo" bar: glass, premium button */
+[data-key=demo-bar]{background:color-mix(in srgb,var(--color-mj-bg) 78%,transparent)!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border-top-color:rgba(27,31,30,.06)!important}
+[data-key=demo-bar] .mj-btn-gold{color:#fff!important;min-height:52px;background:linear-gradient(180deg,#178e80 0%,#12786C 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 28px -14px rgba(18,120,108,.85)!important}
+
+/* Guest pages: softer, rounder cards */
+main article[data-click]{border-radius:24px!important;transition:box-shadow .6s var(--hv-ease),border-color .6s!important}
+main article[data-click]:hover{box-shadow:0 30px 60px -36px rgba(27,31,30,.45)!important;border-color:transparent!important}
+main article[data-click] img{transition:transform 1.2s var(--hv-ease)!important}
+/* Pass 4 fixes */
+main section:not([data-hv]) div[class*="max-w-[640px]"]:has(>h2){max-width:860px}
+main section[data-key=q-list]:not(#x) h2{font-size:clamp(26px,2.2vw,32px)!important;line-height:1.2!important}
+main section[data-key=contact-main]:not(#x) h2{font-size:clamp(30px,3vw,44px)!important;line-height:1.1!important}
+main:not(:is(:has(>[data-hv]),:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main]))) h1{font-size:clamp(34px,3.6vw,52px)!important;line-height:1.1!important;letter-spacing:-.035em!important}
+[dir=rtl] main h1{letter-spacing:0!important}
+/* Pass 5 */
+/* Owner Portal phone sits fully inside the arch, below its curve */
+main .mjx-svc .mjx-stage{align-items:flex-end!important;padding:96px 0 44px!important}
+main .mjx-svc .mjx-device{width:min(244px,66%)}
+/* The data source is a footnote, not a lead */
+main [data-key=why-stat] p.text-sm:not(#x){font-size:14px!important;line-height:22px!important;margin-top:6px}
+/* Contact: the photo panel stays beside the form as you scroll, framed like the other panels */
+@media (min-width:1000px){
+  main section[data-key=contact-main]{min-height:0!important;align-items:flex-start;gap:clamp(24px,3vw,56px);padding:8px clamp(8px,1.6vw,24px) clamp(24px,3vw,48px)}
+  main section[data-key=contact-main]>div:first-child{position:sticky;top:84px;height:calc(100svh - 108px);min-height:560px!important;max-height:900px;
+    border-radius:clamp(24px,2.6vw,36px);flex:1 1 0!important;box-shadow:0 40px 90px -56px rgba(27,31,30,.55)}
+  main section[data-key=contact-main]>div:last-child{flex:1 1 0!important;padding-top:clamp(32px,4vw,64px)!important;padding-inline:0 clamp(8px,2vw,40px)!important}
+  html.hv-hide main section[data-key=contact-main]>div:first-child{top:24px;height:calc(100svh - 48px)}
+  main section[data-key=contact-main]>div:first-child{transition:top .55s var(--hv-ease),height .55s var(--hv-ease)}
+}
+</style>
+<script>(function(){var r=document.documentElement,seen=0;if(matchMedia("(prefers-reduced-motion: reduce)").matches){r.classList.add("hv-still");return}try{seen=sessionStorage.getItem("mj-intro");sessionStorage.setItem("mj-intro","1")}catch(e){}if(!seen)r.classList.add("hv-intro")})()</script></head>
+  <body class="bg-mj-bg text-mj-ink antialiased selection:bg-[#12786C] selection:text-white"><div id="hv-intro" aria-hidden="true"><div class="hv-intro-mark"><span class="hv-intro-word"><span style="--i:0">M</span><span style="--i:1">y</span><span style="--i:2">J</span><span style="--i:3">u</span><span style="--i:4">r</span><span style="--i:5">n</span><span style="--i:6">e</span><span style="--i:7">e</span><span style="--i:8">z</span></span><i></i><small>Elevated stays · Riyadh</small></div></div>
+
     <div id="root"></div>
     <script>
 window.MJ_IMAGES = {
@@ -405,7 +887,7 @@ window.MJ_IMAGES = {
       },
       home: {
         hero: {
-          titleA: "Own it.",
+          titleA: "You own it.",
           titleB: "We host it.",
           sub: "Short-stay management for apartment owners in Riyadh. We list, price and host your apartment.",
           imgAlt: "A living room with warm evening lighting and a city view"
@@ -438,7 +920,7 @@ window.MJ_IMAGES = {
           sub: "Three services from one team, from the first visit to every stay.",
           advisory: {
             name: "Expert advisory",
-            title: "We provide an expert review of your apartment.",
+            title: "An expert review of your apartment, and a plan to raise occupancy and income.",
             sub: "Before anything is listed, our team visits your building and shows you how it compares with the best-booked places nearby.",
             points: [
               "A visit to your building and every apartment",
@@ -1439,7 +1921,7 @@ window.MJ_IMAGES = {
           sub: "ثلاث خدمات من فريق واحد، من الزيارة الأولى إلى كل إقامة.",
           advisory: {
             name: "استشارات الخبراء",
-            title: "نقدّم لك مراجعة خبير لشقتك.",
+            title: "مراجعة خبير لشقتك، وخطة لرفع الإشغال وزيادة الدخل.",
             sub: "قبل أن نعرض أي شقة، يزور فريقنا مبناك ويُريك كيف يقارن بأكثر الأماكن حجزاً من حولك.",
             points: [
               "زيارة لمبناك ولكل شقة فيه",
@@ -3372,6 +3854,7 @@ window.MJ_IMAGES = {
    *            transition: { duration: 0.4, delay: 0.05, ease: 'expo' }, hover: { y: -3 } })
    */
   function motion(o) {
+    if (o.initial && !o.exit && !o.presence && (o.inView || o.animate) && o.transition) { o.transition = Object.assign({}, o.transition, { duration: Math.max(.8, (o.transition.duration || .3) * 2.4), delay: (o.transition.delay || 0) * 2, ease: 'expo' }); if (o.initial.y) o.initial = Object.assign({}, o.initial, { y: o.initial.y * 2.6 }); }
     var parts = [];
     function props(obj) {
       return Object.keys(obj)
@@ -5271,7 +5754,201 @@ window.MJ_IMAGES = {
       ' sizes="100vw">';
   }
 
+  // ===================== Home hero (version 5 is live; 1-4 kept for reference) =====================
+  var HV_NIGHT = 'https://images.unsplash.com/photo-1663900108404-a05e8bf82cda';
+  var HV_VIDEO = 'https://videos.pexels.com/video-files/10135156/10135156-hd_1920_1080_30fps.mp4'; // Pexels licence, free to use
+  var HV_VIDEO_SM = 'https://videos.pexels.com/video-files/10135156/10135156-hd_1280_720_30fps.mp4';
+  function hvU(src, w) { return src + '?auto=format&fit=crop&q=80&w=' + w; }
+  function hvImg(src, alt, cls, eager) {
+    var u = src + '?auto=format&fit=crop&q=80';
+    return MJ.raw('<img class="' + (cls || '') + '" alt="' + MJ.esc(alt || '') + '"' + (eager ? ' fetchpriority="high"' : ' loading="lazy"') +
+      ' decoding="async" draggable="false" src="' + u + '&w=1600" srcset="' + u + '&w=828 828w, ' + u + '&w=1280 1280w, ' + u + '&w=1920 1920w, ' + u + '&w=2560 2560w" sizes="100vw">');
+  }
+  function hvAr(t) { return /[؀-ۿ]/.test(t.nav.bookDemo); }
+  function hvWords(text, start) {
+    return String(text).split(' ').map(function (w, i) {
+      return html`<span class="hv-w"><span style="${'--i:' + (start + i)}">${w}</span></span> `;
+    });
+  }
+  function hvTitle(c, cls, accent) {
+    var a = c.titleA.split(' ').length;
+    return html`<h1 class="${'hv-title ' + (cls || '')}">
+      <span class="hv-line">${hvWords(c.titleA, 0)}</span>
+      <span class="${'hv-line ' + accent}">${hvWords(c.titleB, a)}</span>
+    </h1>`;
+  }
+  function hvActions(t, d) {
+    return html`<div class="hv-actions hv-in" style="${'--d:' + d + 's'}">
+      <button type="button" data-click="owner:demo" data-dock-cta class="mj-btn mj-btn-gold hv-cta">${t.nav.bookDemo}</button>
+      <button type="button" data-click="owner:go" data-page="how" class="hv-link">${t.nav.how}</button>
+    </div>`;
+  }
+  var HV_ICON = {
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+    key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 9.2-9.2M17 6l3 3M14 9l2 2"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+  };
+
+  function heroV(t, v) {
+    var c = t.home.hero, ar = hvAr(t);
+
+    if (v === 5) { // Cinematic, refined: the film opens out, sections slide over it, a floating glass header
+      return html`<section data-key="hero" data-hv="5" data-hv-overlay class="mjx-hero hv hv1 hv5">
+        <div class="hv1-media" aria-hidden="true">
+          ${hvImg(HERO_SRC.split('?')[0], '', 'hv1-still', true)}
+          <video class="hv1-video" autoplay muted loop playsinline preload="auto" poster="${hvU(HERO_SRC.split('?')[0], 1920)}">
+            <source src="${HV_VIDEO_SM}" type="video/mp4" media="(max-width: 900px)">
+            <source src="${HV_VIDEO}" type="video/mp4">
+          </video>
+          <div class="hv1-shade"></div>
+          <div class="hv5-dim"></div>
+        </div>
+        <div class="${WRAP + ' relative w-full hv5-inner'}">
+          ${hvTitle(c, 'text-white', 'hv-gold')}
+          <p class="hv-sub hv-in hv5-sub" style="--d:.8s">${c.sub}</p>
+          ${hvActions(t, .95)}
+          <div class="hv5-foot hv-in" style="--d:1.25s">
+            <p class="hv5-channels"><span>${ar ? 'نعرض شقتك على' : 'Listed on'}</span><b>Airbnb</b><b>Booking.com</b><b>Gathern</b><b>Agoda</b></p>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    if (v === 1) { // Cinematic: looping film of a warm living room, words rise in, the frame folds away on scroll
+      return html`<section data-key="hero" data-hv="1" data-hv-overlay class="mjx-hero hv hv1">
+        <div class="hv1-media" aria-hidden="true">
+          ${hvImg(HERO_SRC.split('?')[0], '', 'hv1-still', true)}
+          <video class="hv1-video" autoplay muted loop playsinline preload="auto" poster="${hvU(HERO_SRC.split('?')[0], 1920)}">
+            <source src="${HV_VIDEO_SM}" type="video/mp4" media="(max-width: 900px)">
+            <source src="${HV_VIDEO}" type="video/mp4">
+          </video>
+          <div class="hv1-shade"></div>
+        </div>
+        <div class="${WRAP + ' relative w-full hv1-inner'}">
+          ${hvTitle(c, 'text-white', 'hv-gold')}
+          <div class="hv1-rule" aria-hidden="true"></div>
+          <p class="hv-sub hv-in text-white/85" style="--d:.75s">${c.sub}</p>
+          ${hvActions(t, .9)}
+          <div class="hv1-foot hv-in" style="--d:1.15s">
+            <p><span class="hv1-foot-k">${ar ? 'على كل المنصات' : 'Listed on'}</span> Airbnb · Booking.com · Gathern · Agoda</p>
+            <span class="hv-scroll" aria-hidden="true">${ar ? 'مرّر' : 'Scroll'}<i></i></span>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    if (v === 2) { // Signature arch: the brand's arch rises from the page and opens into the full photo as you scroll
+      return html`<section data-key="hero" data-hv="2" class="mjx-hero hv hv2">
+        <div class="hv2-stick">
+          <div class="hv2-frame" aria-hidden="true">
+            ${hvImg(HERO_SRC.split('?')[0], '', 'hv2-img', true)}
+            <div class="hv2-shade"></div>
+          </div>
+          <div class="${WRAP + ' relative w-full hv2-head'}">
+            ${hvTitle(c, '', 'hv-teal')}
+            <p class="hv-sub hv-in hv2-sub" style="--d:.7s">${c.sub}</p>
+            ${hvActions(t, .85)}
+          </div>
+        </div>
+      </section>`;
+    }
+
+    if (v === 3) { // Hosting, live: the photo, with the quiet work we do surfacing as glass notifications
+      var cards = ar ? [
+        ['cal', 'حجز جديد', 'Airbnb · ٣ ليالٍ · الملقا'],
+        ['tag', 'سعر الليلة محدّث', 'على كل المنصات في الوقت نفسه'],
+        ['key', 'وصل الضيف', 'أرسلنا رسالة الترحيب بالعربية'],
+        ['ok', 'الشقة جاهزة', 'أكّدها مدير المبنى بلمسة واحدة']
+      ] : [
+        ['cal', 'New booking', 'Airbnb · 3 nights · Al Malqa'],
+        ['tag', 'Tonight’s price set', 'Updated on every channel at once'],
+        ['key', 'Guest checked in', 'Welcome message sent, in Arabic'],
+        ['ok', 'Room ready', 'Confirmed by your building manager']
+      ];
+      return html`<section data-key="hero" data-hv="3" data-hv-overlay class="mjx-hero hv hv3">
+        <div class="hv3-media" aria-hidden="true">
+          ${hvImg(HERO_SRC.split('?')[0], '', 'hv3-img', true)}
+          <div class="hv3-shade"></div>
+        </div>
+        <div class="${WRAP + ' relative w-full hv3-grid'}">
+          <div class="hv3-copy">
+            ${hvTitle(c, 'text-white', 'hv-gold')}
+            <p class="hv-sub hv-in text-white/85" style="--d:.7s">${c.sub}</p>
+            ${hvActions(t, .85)}
+          </div>
+          <div class="hv3-side hv-in" style="--d:1s" aria-hidden="true">
+            <p class="hv3-live"><i></i>${ar ? 'اليوم في شقتك' : 'Today, in your apartment'}</p>
+            <div class="hv3-stack">
+              ${cards.map(function (k, i) {
+                return html`<div class="hv3-card" style="${'--c:' + i}">
+                  <span class="hv3-ic">${MJ.raw(HV_ICON[k[0]])}</span>
+                  <span class="hv3-tx"><b>${k[1]}</b><small>${k[2]}</small></span>
+                  <span class="hv3-now">${ar ? 'الآن' : 'now'}</span>
+                </div>`;
+              })}
+            </div>
+            <p class="hv3-note">${ar ? 'توضيح لما يحدث في شقتك' : 'An illustration of a typical day'}</p>
+          </div>
+        </div>
+      </section>`;
+    }
+
+    // v === 4: Editorial: big calm type beside an arch that slowly turns through the rooms, Riyadh at night last
+    var slides = [
+      [HERO_SRC.split('?')[0], ar ? 'الصالة' : 'Living room'],
+      [PHOTO.room, ar ? 'غرفة النوم' : 'Bedroom'],
+      [HV_NIGHT, ar ? 'الرياض ليلاً' : 'Riyadh at night']
+    ];
+    var ring = ar ? 'إقامات راقية · الرياض · ' : 'Elevated stays · Riyadh · ';
+    return html`<section data-key="hero" data-hv="4" class="mjx-hero hv hv4">
+      <div class="${WRAP + ' hv4-grid'}">
+        <div class="hv4-copy">
+          ${hvTitle(c, '', 'hv-teal')}
+          <p class="hv-sub hv-in hv4-sub" style="--d:.7s">${c.sub}</p>
+          ${hvActions(t, .85)}
+          <ol class="hv4-ticks hv-in" style="--d:1.1s" aria-hidden="true">
+            ${slides.map(function (s, i) {
+              return html`<li style="${'--s:' + i}"><span>${'0' + (i + 1)}</span>${s[1]}<i></i></li>`;
+            })}
+          </ol>
+        </div>
+        <div class="hv4-art" aria-hidden="true">
+          <div class="hv4-arch">
+            ${slides.map(function (s, i) {
+              return html`<div class="hv4-slide" style="${'--s:' + i}">${hvImg(s[0], '', 'hv4-img', i === 0)}</div>`;
+            })}
+          </div>
+          <div class="hv4-badge">
+            <svg viewBox="0 0 120 120"><defs><path id="hv4ring" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+              <text textLength="286" lengthAdjust="spacing"><textPath href="#hv4ring" textLength="286" lengthAdjust="spacing">${ring}</textPath></text></svg>
+            <span class="hv4-badge-dot"></span>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+  // Services index as three tall photo panels; the one under the pointer opens wider 
+  function hvSvcPanels(list) {
+    var pics = ['https://images.unsplash.com/photo-1561196470-073aadc339e3', PHOTO.stage, PHOTO.room]; // Unsplash licence: 9umJW7riFIs, _69P2RNNGas, MCnKRqMb9bE
+    return html`<div class="hv-panels">
+      ${list.map(function (x, i) {
+        return html`<a data-key="${'pn' + i}" href="${'#' + x[0]}" class="hv-panel">
+          ${hvImg(pics[i], '', 'hv-panel-img', false)}
+          <span class="hv-panel-shade" aria-hidden="true"></span>
+          <span class="hv-panel-n" aria-hidden="true">${'0' + (i + 1)}</span>
+          <span class="hv-panel-body">
+            <span class="hv-panel-name">${x[1].name}</span>
+            <span class="hv-panel-lead">${x[1].title}</span>
+          </span>
+        </a>`;
+      })}
+    </div>`;
+  }
+  // =================== END HERO LAB ===================
+
   function hero(t) {
+    return heroV(t, 5);
     var c = t.home.hero;
     return html`<section data-key="hero" class="mjx-hero relative flex items-end overflow-hidden">
       ${MJ.raw(HERO_IMG(c.imgAlt))}
@@ -5409,11 +6086,7 @@ window.MJ_IMAGES = {
           <h2 class="${H.big}">${c.title}</h2>
           <p class="${H.lead + ' text-mj-muted'}">${c.sub}</p>
         </header>
-        <ol class="mjx-svc-index">
-          ${[['svc-advisory', a], ['svc-manage', m], ['svc-listing', l]].map(function (x, i) {
-            return html`<li data-key="${'i' + i}"><a href="${'#' + x[0]}"><span class="mjx-svc-num">${'0' + (i + 1)}</span><span>${x[1].name}</span></a></li>`;
-          })}
-        </ol>
+        ${hvSvcPanels([['svc-advisory', a], ['svc-manage', m], ['svc-listing', l]])}
         <div class="mjx-svcs">
           <div data-key="svc-advisory" id="svc-advisory" class="mjx-svc">
             ${serviceText(a, html`${points(a.points)}<button type="button" data-click="owner:go" data-page="how" class="mj-link self-start">${a.link}</button>`, '01')}
@@ -5559,7 +6232,7 @@ window.MJ_IMAGES = {
 
   /** Full-bleed photo hero with the text at the bottom. */
   function photoHero(image, alt, inner, minH) {
-    return html`<section data-key="hero" class="${'relative flex items-end overflow-hidden short:min-h-[calc(100svh-4rem)]! ' + (minH || 'min-h-[560px] min-[860px]:min-h-[640px]')}">
+    return html`<section data-key="hero" data-hv="page" data-hv-overlay class="${'hvp relative flex items-end overflow-hidden short:min-h-[calc(100svh-4rem)]! ' + (minH || 'min-h-[560px] min-[860px]:min-h-[640px]')}">
       ${U.img(image, alt, 'absolute inset-0 w-full h-full object-cover', true)}
       <div aria-hidden="true" class="${U.SHADE}"></div>
       <div class="${WRAP + ' relative w-full pt-32 pb-14 min-[860px]:pb-[80px] short:pt-8! short:pb-6! flex flex-col gap-8 short:gap-4! text-white'}">${inner}</div>
@@ -9281,5 +9954,192 @@ window.MJ_IMAGES = {
 })(window.MJ = window.MJ || {});
 
     </script>
-  </body>
+  <script id="hero-lab-js">
+(function () {
+  // Scroll progress of the hero (--hv-p, --hv-e) and pointer position (--hv-mx/--hv-my), kept on <html>
+  // so the page's own re-renders never reset them.
+  var root = document.documentElement, raf = 0, lastY = scrollY, upD = 0, downD = 0;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fine = window.matchMedia('(pointer: fine)');
+  function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function update() {
+    raf = 0;
+    var h = document.querySelector('[data-hv]');
+    var y = scrollY, dy = y - lastY; lastY = y;
+    root.classList.toggle('hv-menu', !!document.querySelector('header [data-key=drawer]'));
+    var pinned = h && (h.dataset.hv === '5' || h.dataset.hv === 'page');
+    if (document.getElementById('hero-lab-5-js')) {
+      // header tucks away while reading down, returns on the way up (every page)
+      var hh0 = pinned ? h.offsetHeight * .8 : 160;
+      if (dy < 0) { upD -= dy; downD = 0; } else if (dy > 0) { downD += dy; upD = 0; }
+      if (y < hh0 || upD > 10) root.classList.remove('hv-hide');
+      else if (downD > 10) root.classList.add('hv-hide');
+    }
+    if (!h) { root.classList.remove('hv-top', 'hv-past'); root.style.setProperty('--hv-p', '0'); return; }
+    var b = h.getBoundingClientRect(), p, top;
+    if (pinned) {
+      var hh = h.offsetHeight;
+      p = y / hh;
+      top = y < hh - 90;
+      root.classList.toggle('hv-past', y > hh * 1.6);
+      if (h.dataset.hv === '5' && window.MJ && MJ.app && MJ.app.setHeroCta) MJ.app.setHeroCta(y < hh * .55);
+    } else {
+      if (h.dataset.hv === '2') p = -b.top / Math.max(1, b.height - innerHeight + 64);
+      else p = -b.top / Math.max(1, b.height);
+      top = b.bottom > 72;
+    }
+    p = Math.min(1, Math.max(0, p));
+    if (reduce.matches) p = 0;
+    root.style.setProperty('--hv-p', p.toFixed(4));
+    root.style.setProperty('--hv-e', ease(Math.min(1, p * 1.15)).toFixed(4));
+    root.classList.toggle('hv-top', h.hasAttribute('data-hv-overlay') && top);
+  }
+  function queue() { if (!raf) raf = requestAnimationFrame(update); }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+  addEventListener('pointermove', function (e) {
+    if (!fine.matches || reduce.matches) return;
+    root.style.setProperty('--hv-mx', (e.clientX / innerWidth - .5).toFixed(3));
+    root.style.setProperty('--hv-my', (e.clientY / innerHeight - .5).toFixed(3));
+  }, { passive: true });
+  document.addEventListener('click', function (e) {
+    var next = e.target.closest('[data-hv-next]');
+    if (next) {
+      var hero = next.closest('[data-hv]');
+      var nx = hero.nextElementSibling; window.scrollTo({ top: nx ? nx.getBoundingClientRect().top + scrollY : hero.offsetHeight, behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+    if (e.target.closest('[data-hv-pause]')) {
+      var v = document.querySelector('[data-hv] video');
+      if (!v) return;
+      if (v.paused) { v.play(); root.classList.remove('hv-paused'); } else { v.pause(); root.classList.add('hv-paused'); }
+    }
+  });
+  queue();
+})();
+</script>
+<script id="hero-lab-5-js">
+(function () {
+  // Landing-page reveals. Each element is held at its first frame by a paused Web Animation and
+  // played once when it scrolls into view. Animations are not attributes, so the page's own
+  // re-renders (DOM morphing) never undo them; with no JS or reduced motion, nothing is hidden.
+  if (!Element.prototype.animate) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches) return;
+
+  var EASE = 'cubic-bezier(.16,1,.3,1)';
+  var OPEN = 'inset(-25% -6% -35% -6%)';
+  var K = {
+    mask: [{ opacity: 0, transform: 'translateY(56px)', clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, transform: 'none', clipPath: OPEN }],
+    up: [{ opacity: 0, transform: 'translateY(32px)' }, { opacity: 1, transform: 'none' }],
+    rise: [{ opacity: 0, transform: 'translateY(96px) scale(.965)' }, { opacity: 1, transform: 'none' }],
+    curtain: [{ clipPath: 'inset(100% 0 0 0)', transform: 'translateY(60px)' }, { clipPath: 'inset(-30% -30% -30% -30%)', transform: 'none' }],
+    pop: [{ opacity: 0, transform: 'translateY(40px) scale(.92)' }, { opacity: 1, transform: 'none' }],
+    fade: [{ opacity: 0 }, { opacity: 1 }],
+    line: [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+    side: [{ opacity: 0, transform: 'translateX(var(--hv-dx, -48px))' }, { opacity: 1, transform: 'none' }]
+  };
+  var S = 'main:has(.hv5) ';
+  // [selector, keyframes, duration ms, delay ms, stagger ms, pseudo-element]
+  var RULES = [
+    [S + 'section:not(.hv5) h2', 'mask', 1300, 0, 0],
+    [S + '.mjx-why-top > div:first-child > p', 'up', 1100, 180, 0],
+    [S + '[data-key=why-stat] > *', 'up', 1100, 260, 110],
+    [S + '.mjx-col', 'rise', 1400, 120, 180],
+    [S + '.mjx-col-h, ' + S + '.mjx-col li', 'up', 900, 520, 70],
+    [S + '.mjx-sec-head p', 'up', 1100, 180, 0],
+    [S + '.hv-panel', 'curtain', 1500, 100, 150],
+    [S + '.hv-panel-n', 'up', 1100, 650, 150],
+    [S + '.mjx-svc', 'rise', 1300, 0, 0],
+    [S + '.mjx-svc-num, ' + S + '.mjx-svc-name, ' + S + '.mjx-svc-lead', 'up', 1100, 0, 90],
+    [S + '.mjx-points li', 'up', 900, 260, 80],
+    [S + '.mjx-svc-text > .mj-link, ' + S + '.mjx-channels li', 'up', 900, 420, 60],
+    [S + '.mjx-svc-visual > .mjx-photo', 'curtain', 1600, 80, 0],
+    [S + '.mjx-report', 'rise', 1400, 80, 0],
+    [S + '.mjx-device', 'pop', 1200, 350, 0],
+    [S + '.mjx-stat', 'up', 1200, 160, 150],
+    [S + '.mjx-stat', 'line', 1600, 120, 150, '::before'],
+    [S + '.mjx-quote', 'rise', 1300, 120, 160],
+    [S + '.mjx-quote', 'line', 1500, 120, 160, '::before'],
+    [S + '[data-key=final-cta] p', 'up', 1100, 260, 0],
+    [S + '[data-key=final-cta] .mj-btn', 'pop', 1100, 420, 0],
+    // Every other owner page (How we work, About, FAQ, Contact)
+    ['[data-hv=page] h1', 'mask', 1400, 500, 0],
+    ['[data-hv=page] h1 ~ p', 'up', 1200, 750, 0],
+    ['[data-hv=page] nav > *', 'up', 1100, 900, 90],
+    ['main:not(:has(>.hv5)):is(:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) section:not([data-hv]) :is(h1, h2)', 'mask', 1300, 0, 0],
+    ['main:not(:has(>.hv5)):is(:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) section:not([data-hv]) :is(h1, h2) ~ p', 'up', 1100, 180, 60],
+    ['main:not(:has(>.hv5)):is(:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) section:not([data-hv]) :is(.mj-zoom, .mj-arch)', 'curtain', 1600, 80, 120],
+    ['main:not(:has(>.hv5)):is(:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) section:not([data-hv]):not([data-key=final-cta]) :is(ul, ol, [class*="grid-cols"]) > :not(:is(form, [role=tablist]) *)', 'up', 1000, 160, 90],
+    ['main:not(:has(>.hv5)):is(:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) [data-key=contact-main] form', 'rise', 1400, 200, 0],
+    ['main:not(:has(>.hv5)):is(:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) [data-key=final-cta] p', 'up', 1100, 260, 0],
+    ['main:not(:has(>.hv5)):is(:has(>[data-key=final-cta]),:has(>[data-key=q-hero]),:has(>[data-key=contact-main])) [data-key=final-cta] .mj-btn', 'pop', 1100, 420, 0],
+    ['main ~ footer .hv-fcol', 'up', 1000, 0, 90]
+  ];
+
+  var seen = new WeakMap(); // element -> list of {anim, rule}
+  var io = new IntersectionObserver(onEnter, { rootMargin: '0px 0px -10% 0px', threshold: 0 });
+  // Reset a reveal once its element has dropped fully below the screen, so scrolling down plays it again.
+  var away = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting || !en.rootBounds || en.boundingClientRect.top < en.rootBounds.bottom) return;
+      (seen.get(en.target) || []).forEach(function (rec) { rec.anim.pause(); rec.anim.currentTime = 0; });
+    });
+  }, { threshold: 0 });
+
+  function onEnter(entries) {
+    var batch = {};
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      (seen.get(en.target) || []).forEach(function (rec) {
+        if (rec.anim.playState !== 'paused' || rec.anim.currentTime > 0) return; // already playing or shown
+        var key = rec.i;
+        batch[key] = (batch[key] || 0);
+        var r = RULES[rec.i];
+        rec.anim.effect.updateTiming({ delay: r[3] + r[4] * batch[key]++ });
+        rec.anim.play();
+      });
+    });
+  }
+
+  var sig = null;
+  function pageSig() { var m = document.querySelector('main'); return m ? [].map.call(m.children, function (c) { return c.getAttribute('data-key') || c.tagName; }).join('|') : ''; }
+  function scan() {
+    var now = pageSig(), fresh = now !== sig; sig = now;
+    RULES.forEach(function (r, i) {
+      document.querySelectorAll(r[0]).forEach(function (el) {
+        var list = seen.get(el);
+        if (list && list.some(function (x) { return x.i === i; })) return;
+        var opts = { duration: r[2], easing: EASE, fill: 'both' };
+        if (r[5]) opts.pseudoElement = r[5];
+        var a = el.animate(K[r[1]], opts);
+        a.pause();
+        if (!list) { list = []; seen.set(el, list); }
+        list.push({ i: i, anim: a });
+        var b = el.getBoundingClientRect();
+        if (b.bottom < 0 || (!fresh && b.top < innerHeight && b.bottom > 0)) a.finish(); // already past, or appeared in place (tab, accordion): just show it
+        io.observe(el);
+        away.observe(el);
+      });
+    });
+  }
+
+  function tagFooter() {
+    var f = document.querySelector('main ~ footer');
+    if (!f) return;
+    var grid = f.querySelector('[class*="grid"]');
+    if (grid) [].forEach.call(grid.children, function (c) { c.classList.add('hv-fcol'); });
+  }
+
+  var pending = 0;
+  new MutationObserver(function () {
+    if (pending) return;
+    pending = requestAnimationFrame(function () { pending = 0; tagFooter(); scan(); });
+  }).observe(document.getElementById('root') || document.body, { childList: true, subtree: true });
+  tagFooter();
+  scan();
+})();
+</script>
+</body>
 </html>
