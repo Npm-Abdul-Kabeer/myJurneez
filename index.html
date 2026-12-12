@@ -168,7 +168,7 @@ document.addEventListener('click', function (event) {
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Amiri:wght@400;700&family=Bodoni+Moda:opsz,wght@6..96,400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
 <style id="mjx-home">
 /* =====================================================================
    MyJurneez design layer (Dec 2026). Loaded after the compiled styles so it wins.
@@ -176,16 +176,17 @@ document.addEventListener('click', function (event) {
    variables below and every heading and paragraph follows.
    ===================================================================== */
 :root{
-  --font-display:"Bodoni Moda","Amiri",Georgia,serif;
-  --font-body:"Albert Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --font-display:"Inter","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-body:"Inter","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --mjx-radius:4px;
   --mjx-ease:cubic-bezier(.2,.7,.2,1);
 }
 
 /* ---------- Type: one serif for headings, one sans for text ---------- */
-h1,h2,h3,.font-display{font-family:var(--font-display)!important;font-weight:500!important;letter-spacing:-.012em!important;font-optical-sizing:auto}
-[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .font-display{font-family:"Amiri","IBM Plex Sans Arabic",serif!important;font-weight:700!important;letter-spacing:0!important}
-body{font-family:var(--font-body)}
+h1,h2,h3,.font-display{font-family:var(--font-display)!important;font-weight:600!important;letter-spacing:-.022em!important;font-optical-sizing:auto}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .font-display{font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:700!important;letter-spacing:0!important}
+body{font-family:var(--font-body);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;letter-spacing:-.006em}
+[dir=rtl] body{letter-spacing:0}
 [dir=rtl] body{font-family:"IBM Plex Sans Arabic",var(--font-body)}
 
 /* ---------- One corner radius, no arches, nothing floating ---------- */
@@ -206,17 +207,17 @@ body{font-family:var(--font-body)}
 .mjx-hero{min-height:max(600px,calc(100svh - 4rem))}
 .mjx-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.3) 0%,rgba(10,9,7,0) 30%,rgba(10,9,7,.5) 65%,rgba(10,9,7,.85) 100%),linear-gradient(90deg,rgba(10,9,7,.55) 0%,rgba(10,9,7,0) 65%)}
 [dir=rtl] .mjx-hero-shade{background:linear-gradient(180deg,rgba(10,9,7,.3) 0%,rgba(10,9,7,0) 30%,rgba(10,9,7,.5) 65%,rgba(10,9,7,.85) 100%),linear-gradient(270deg,rgba(10,9,7,.55) 0%,rgba(10,9,7,0) 65%)}
-.mjx-hero-title{font-size:56px;line-height:1.02}
-@media (min-width:860px){.mjx-hero-title{font-size:112px}}
-[dir=rtl] .mjx-hero-title{line-height:1.3}
+.mjx-hero-title{font-size:52px;line-height:1.05;letter-spacing:-.035em!important}
+@media (min-width:860px){.mjx-hero-title{font-size:96px}}
+[dir=rtl] .mjx-hero-title{line-height:1.3;letter-spacing:0!important}
 
 /* ---------- Home sections ---------- */
 .mjx-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .mjx-why-top{display:grid;gap:40px;align-items:end}
 @media (min-width:860px){.mjx-why-top{grid-template-columns:1fr 300px;gap:80px}}
-.mjx-stat-n{font-family:var(--font-display);font-size:64px;white-space:nowrap;line-height:1;font-weight:400;font-variant-numeric:lining-nums tabular-nums}
+.mjx-stat-n{font-family:var(--font-display);font-size:64px;white-space:nowrap;line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
 @media (min-width:860px){.mjx-stat-n{font-size:96px}}
-[dir=rtl] .mjx-stat-n{font-family:"Amiri",serif}
+[dir=rtl] .mjx-stat-n{letter-spacing:0}
 .mjx-colhead{display:none}
 @media (min-width:860px){.mjx-colhead{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-bottom:16px;font-size:14px;letter-spacing:.04em;color:#9BA3A0}}
 .mjx-row{display:grid;gap:8px;padding:28px 0;border-top:1px solid rgba(255,255,255,.12)}
@@ -224,8 +225,8 @@ body{font-family:var(--font-body)}
 @media (min-width:860px){.mjx-row{grid-template-columns:1fr 1fr;gap:48px;align-items:baseline}}
 .mjx-pain,.mjx-fix{margin:0}
 .mjx-pain{font-size:17px;line-height:26px;color:#9BA3A0}
-.mjx-fix{font-family:var(--font-display);font-size:26px;line-height:34px;color:#fff}
-[dir=rtl] .mjx-fix{font-family:"Amiri",serif}
+.mjx-fix{font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.015em;color:#fff}
+[dir=rtl] .mjx-fix{letter-spacing:0}
 .mjx-svcs{display:flex;flex-direction:column;gap:96px}
 @media (min-width:860px){.mjx-svcs{gap:160px}}
 .mjx-svc{display:grid;gap:48px;align-items:center}
@@ -241,8 +242,8 @@ body{font-family:var(--font-body)}
 .mjx-mint{background:var(--color-mj-mint)}
 .mjx-report{width:100%;max-width:400px;display:flex;flex-direction:column;gap:24px;padding:32px;background:var(--color-mj-surface);box-shadow:0 1px 0 var(--color-mj-line),0 30px 60px -20px rgba(27,31,30,.18)}
 .mjx-photo{position:relative;width:100%;aspect-ratio:4/5;max-height:640px;overflow:hidden}
-.mjx-channels{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;row-gap:6px;line-height:1.3;font-family:var(--font-display);font-size:24px}
-[dir=rtl] .mjx-channels{font-family:"Amiri",serif}
+.mjx-channels{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;row-gap:6px;line-height:1.3;font-size:21px;font-weight:600;letter-spacing:-.015em}
+[dir=rtl] .mjx-channels{letter-spacing:0}
 .mjx-channels li:not(:last-child)::after{content:"\00B7";margin-inline:14px;color:var(--color-mj-muted)}
 .mjx-stats{display:grid;gap:48px}
 @media (min-width:760px){.mjx-stats{grid-template-columns:repeat(3,1fr)}}
@@ -250,8 +251,8 @@ body{font-family:var(--font-body)}
 .mjx-quotes{display:grid;gap:56px}
 @media (min-width:860px){.mjx-quotes{grid-template-columns:repeat(3,1fr);gap:48px}}
 .mjx-quote{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-top:28px;border-top:1px solid var(--color-mj-line)}
-.mjx-quote-text{margin:0;font-family:var(--font-display);font-size:22px;line-height:32px}
-[dir=rtl] .mjx-quote-text{font-family:"Amiri",serif}
+.mjx-quote-text{margin:0;font-size:21px;line-height:31px;font-weight:500;letter-spacing:-.012em}
+[dir=rtl] .mjx-quote-text{letter-spacing:0}
 .mjx-topic{min-height:72px}
 
 /* ---------- Motion: designed, not "fade everything in" ----------
@@ -334,12 +335,12 @@ window.MJ_IMAGES = {
         hero: {
           titleA: "Own it.",
           titleB: "We host it.",
-          sub: "Riyadh's expert short-stay hosts. We turn your apartment into a stay guests remember, and an income you never have to manage.",
+          sub: "Riyadh's short-stay experts. Your apartment, beautifully hosted. Your income, fully handled.",
           imgAlt: "A living room with warm evening lighting and a city view"
         },
         why: {
           title: "Hosting it yourself is a second job.",
-          sub: "Most short-stay apartments in Riyadh sit empty more than half the time. We take the work off your hands, and fill the nights.",
+          sub: "Most short-stay apartments in Riyadh sit empty more than half the time. Hand us the job. We fill the nights.",
           statValue: 42,
           statLabel: "Average occupancy in Riyadh",
           statSource: "AirDNA, 10,019 active listings, 12 months to October 2026.",
@@ -348,20 +349,20 @@ window.MJ_IMAGES = {
           rows: [
             {
               pain: "Prices out of sync on every site",
-              fix: "Priced daily, updated on every channel at once"
+              fix: "Priced daily. Updated everywhere."
             },
             {
               pain: "Calendar gaps and double bookings",
-              fix: "One calendar for every channel"
+              fix: "One calendar. Every channel."
             },
             {
               pain: "Guest messages day and night",
-              fix: "Guest care around the clock, in Arabic and English"
+              fix: "Guests answered day and night. In Arabic and English."
             }
           ]
         },
         services: {
-          title: "What we do for you.",
+          title: "Everything your apartment needs.",
           advisory: {
             name: "Expert advisory",
             title: "We provide an expert review of your apartment.",
@@ -383,7 +384,7 @@ window.MJ_IMAGES = {
           },
           manage: {
             name: "Short-term rental management",
-            title: "We run every stay, end to end.",
+            title: "Every stay. Handled, start to finish.",
             sub: "Pricing, bookings, guests, cleaning and licensing, handled by one team. You follow it all in your Owner Portal.",
             points: [
               "Licensed listings, and every guest registered in Shomoos",
@@ -404,7 +405,7 @@ window.MJ_IMAGES = {
           },
           listing: {
             name: "Listing and marketing",
-            title: "Your apartment, seen everywhere.",
+            title: "Seen everywhere guests book.",
             sub: "Listings that stand out from the apartments around yours, on the channels Riyadh's guests book on, and on our own site.",
             channels: ["Airbnb", "Booking.com", "Gathern", "MyJurneez.com"],
             imgAlt: "Bedroom of an apartment hosted by MyJurneez"
@@ -412,7 +413,7 @@ window.MJ_IMAGES = {
         },
         // DUMMY FIGURES: replace stats with real numbers from Hamza before the public launch.
         impact: {
-          title: "Our impact so far.",
+          title: "The numbers so far.",
           stats: [
             { value: 12, suffix: "", label: "Live listings in Riyadh" },
             { value: 68, suffix: "%", label: "Average occupancy across our apartments" },
@@ -422,7 +423,7 @@ window.MJ_IMAGES = {
         },
         // PLACEHOLDER: lorem ipsum testimonials, replace with real quotes, names and photos.
         voices: {
-          title: "What owners and guests say.",
+          title: "In their words.",
           items: [
             {
               quote: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
@@ -443,7 +444,7 @@ window.MJ_IMAGES = {
         },
         cta: {
           title: "Let's host your apartment.",
-          sub: "First step: an expert visit, this week."
+          sub: "It starts with an expert visit. This week."
         }
       },
       how: {
@@ -1327,12 +1328,12 @@ window.MJ_IMAGES = {
         hero: {
           titleA: "شقتك ملكك.",
           titleB: "والاستضافة علينا.",
-          sub: "خبراء الإقامات القصيرة في الرياض. نحوّل شقتك إلى إقامة يتذكرها ضيوفك، ودخلٍ لا تحتاج إلى إدارته.",
+          sub: "خبراء الإقامات القصيرة في الرياض. شقتك، باستضافة راقية. ودخلك، بلا عناء.",
           imgAlt: "صالة بإضاءة مسائية دافئة وإطلالة على المدينة"
         },
         why: {
           title: "استضافة الضيوف بنفسك وظيفة ثانية.",
-          sub: "معظم شقق الإقامة القصيرة في الرياض تبقى فارغة أكثر من نصف الوقت. نحن نتولى العمل عنك، ونملأ الليالي.",
+          sub: "معظم شقق الإقامة القصيرة في الرياض تبقى فارغة أكثر من نصف الوقت. سلّمنا المهمة، ونحن نملأ الليالي.",
           statValue: 42,
           statLabel: "متوسط الإشغال في الرياض",
           statSource: "AirDNA، ‏10,019 إعلاناً نشطاً، خلال 12 شهراً حتى أكتوبر 2026.",
@@ -1341,20 +1342,20 @@ window.MJ_IMAGES = {
           rows: [
             {
               pain: "أسعار غير متطابقة في كل موقع",
-              fix: "تسعير يومي يتحدّث على كل المنصات معاً"
+              fix: "تسعير يومي. يتحدّث في كل مكان."
             },
             {
               pain: "فجوات في التقويم وحجوزات مكررة",
-              fix: "تقويم واحد لكل المنصات"
+              fix: "تقويم واحد. لكل المنصات."
             },
             {
               pain: "رسائل الضيوف ليلاً ونهاراً",
-              fix: "رعاية للضيوف على مدار الساعة، بالعربية والإنجليزية"
+              fix: "ردّ على كل ضيف، ليلاً ونهاراً. بالعربية والإنجليزية."
             }
           ]
         },
         services: {
-          title: "ماذا نقدّم لك.",
+          title: "كل ما تحتاجه شقتك.",
           advisory: {
             name: "استشارات الخبراء",
             title: "نقدّم لك مراجعة خبير لشقتك.",
@@ -1376,7 +1377,7 @@ window.MJ_IMAGES = {
           },
           manage: {
             name: "إدارة الإيجار قصير المدى",
-            title: "ندير كل إقامة من البداية إلى النهاية.",
+            title: "كل إقامة. من البداية إلى النهاية.",
             sub: "التسعير والحجوزات والضيوف والتنظيف والتراخيص، يتولاها فريق واحد. وتتابع كل ذلك من بوابة المالك.",
             points: [
               "إعلانات مرخّصة، وكل ضيف مسجّل في شموس",
@@ -1397,7 +1398,7 @@ window.MJ_IMAGES = {
           },
           listing: {
             name: "العرض والتسويق",
-            title: "شقتك، حاضرة في كل مكان.",
+            title: "حاضرة حيث يحجز الضيوف.",
             sub: "إعلانات تتميّز عن الشقق المحيطة بشقتك، على المنصات التي يحجز منها ضيوف الرياض، وعلى موقعنا.",
             channels: ["Airbnb", "Booking.com", "Gathern", "MyJurneez.com"],
             imgAlt: "غرفة نوم في شقة تستضيف فيها MyJurneez الضيوف"
@@ -1405,7 +1406,7 @@ window.MJ_IMAGES = {
         },
         // DUMMY FIGURES: replace stats with real numbers from Hamza before the public launch.
         impact: {
-          title: "أثرنا حتى الآن.",
+          title: "أرقامنا حتى الآن.",
           stats: [
             { value: 12, suffix: "", label: "إعلاناً نشطاً في الرياض" },
             { value: 68, suffix: "%", label: "متوسط الإشغال في شققنا" },
@@ -1415,7 +1416,7 @@ window.MJ_IMAGES = {
         },
         // PLACEHOLDER: lorem ipsum testimonials, replace with real quotes, names and photos.
         voices: {
-          title: "ماذا يقول الملاك والضيوف.",
+          title: "بكلماتهم.",
           items: [
             {
               quote: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
@@ -1436,7 +1437,7 @@ window.MJ_IMAGES = {
         },
         cta: {
           title: "لنستضيف شقتك معاً.",
-          sub: "الخطوة الأولى: زيارة خبير، هذا الأسبوع."
+          sub: "البداية زيارة خبير. هذا الأسبوع."
         }
       },
       how: {
