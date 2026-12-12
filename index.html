@@ -168,137 +168,150 @@ document.addEventListener('click', function (event) {
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style id="mjx-home">
 /* =====================================================================
-   MyJurneez design layer (Dec 2026). Loaded after the compiled styles so it wins.
-   Fonts are placeholders until Hareem's brand guideline: change the two
-   variables below and every heading and paragraph follows.
+   MyJurneez design layer, built on Hareem's UI system
+   ("MyJurneez Website Design (V2) Review", 9 Dec 2026, pages 20-22).
+   Loaded after the compiled styles so it wins. Change tokens here only.
    ===================================================================== */
 :root{
-  --font-display:"Inter","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --font-body:"Inter","IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --mjx-radius:4px;
+  /* Colour: logo colours by role */
+  --mj-primary:#12786C;      /* teal: main buttons, links, highlights */
+  --mj-primary-deep:#0B4F47; /* dark proof sections, button hover */
+  --mj-secondary:#8A54A2;    /* purple accents */
+  --mj-secondary-deep:#5E3672;
+  --mj-gold:#CC9630;         /* decorative only, never small text */
+  --mj-gold-on-dark:#E8C57E; /* numbers and labels on dark grounds */
+  --mj-ivory:#FAF8F5; --mj-sand:#F3EEE6; --mj-ink:#1B1F1E; --mj-muted:#5A605E;
+  /* Type: Plus Jakarta Sans (EN), IBM Plex Sans Arabic (AR) */
+  --font-display:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --font-body:"Plus Jakarta Sans","IBM Plex Sans Arabic",system-ui,sans-serif;
+  /* Radius: 8 buttons and inputs, 16 cards and images */
+  --r-control:8px; --r-card:16px;
+  /* Motion: 100ms feedback, 250ms transitions */
   --mjx-ease:cubic-bezier(.2,.7,.2,1);
 }
 
-/* ---------- Type: one serif for headings, one sans for text ---------- */
-h1,h2,h3,.font-display{font-family:var(--font-display)!important;font-weight:600!important;letter-spacing:-.022em!important;font-optical-sizing:auto}
-[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .font-display{font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:700!important;letter-spacing:0!important}
-body{font-family:var(--font-body);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;letter-spacing:-.006em}
-[dir=rtl] body{letter-spacing:0}
+/* ---------- Type ---------- */
+h1,h2,h3,.font-display{font-family:var(--font-display)!important;font-weight:600!important;letter-spacing:-.02em!important}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .font-display{font-family:"IBM Plex Sans Arabic",sans-serif!important;font-weight:600!important;letter-spacing:0!important}
+body{font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 [dir=rtl] body{font-family:"IBM Plex Sans Arabic",var(--font-body)}
 
-/* ---------- One corner radius, no arches, nothing floating ---------- */
-.mj-btn,.mj-input,.mj-arch,.mjx-svc-visual,.mjx-report,.rounded-lg,.rounded-xl,.rounded-2xl{border-radius:var(--mjx-radius)!important}
+/* ---------- Corners (point 13) ---------- */
+.mj-btn,.mj-input,.rounded-lg,.rounded-xl{border-radius:var(--r-control)!important}
+.rounded-2xl{border-radius:var(--r-card)!important}
 .mj-float,.mj-float2{animation:none!important}
 
-/* ---------- Buttons: quiet, then a clear response to hover and press ---------- */
-.mj-btn,.mjx-switch{transition:background-color .2s var(--mjx-ease),color .2s var(--mjx-ease),transform .18s var(--mjx-ease),box-shadow .25s var(--mjx-ease)!important;letter-spacing:.01em}
-.mj-btn:active,.mjx-switch:active{transform:scale(.97)!important;box-shadow:none!important;transition-duration:.08s!important}
-.mj-btn-gold{background:#E8C57E}
-.mj-btn-gold:hover{background:#F0D49A}
+/* ---------- Buttons and links (point 12): darker fill and a lift on hover, press feedback ---------- */
+.mj-btn,.mjx-switch{transition:background-color .1s ease-out,color .1s ease-out,transform .1s ease-out,box-shadow .15s ease-out!important}
+.mj-btn:active,.mjx-switch:active{transform:scale(.98)!important;box-shadow:none!important}
+.mj-btn-gold{background:var(--mj-primary)!important;color:#fff!important}
+.mj-btn-gold:hover{background:var(--mj-primary-deep)!important;transform:translateY(-1px);box-shadow:0 6px 16px rgba(11,79,71,.28)}
+.mj-btn:focus-visible,.mjx-switch:focus-visible,.mj-link:focus-visible{outline:2px solid var(--mj-primary);outline-offset:3px}
 .mjx-switch{min-height:40px}
-.mjx-switch:hover,.mj-btn-outline:hover{transform:translateY(-1px);box-shadow:0 8px 20px #0b4f4726}
-.mj-link{text-underline-offset:6px;text-decoration-thickness:1px;transition:text-decoration-thickness .2s var(--mjx-ease),color .2s}
+.mjx-switch:hover,.mj-btn-outline:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(11,79,71,.16)}
+.mj-link{text-underline-offset:5px;text-decoration-thickness:1px;transition:text-decoration-thickness .1s,color .1s}
 .mj-link:hover{text-decoration-thickness:2px}
 
-/* ---------- Hero ---------- */
+/* ---------- Hero: Display 64/70, 40/46 on phones ---------- */
 .mjx-hero{min-height:max(600px,calc(100svh - 4rem))}
 .mjx-hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.3) 0%,rgba(10,9,7,0) 30%,rgba(10,9,7,.5) 65%,rgba(10,9,7,.85) 100%),linear-gradient(90deg,rgba(10,9,7,.55) 0%,rgba(10,9,7,0) 65%)}
 [dir=rtl] .mjx-hero-shade{background:linear-gradient(180deg,rgba(10,9,7,.3) 0%,rgba(10,9,7,0) 30%,rgba(10,9,7,.5) 65%,rgba(10,9,7,.85) 100%),linear-gradient(270deg,rgba(10,9,7,.55) 0%,rgba(10,9,7,0) 65%)}
-.mjx-hero-title{font-size:52px;line-height:1.05;letter-spacing:-.035em!important}
-@media (min-width:860px){.mjx-hero-title{font-size:84px}}
-[dir=rtl] .mjx-hero-title{line-height:1.3;letter-spacing:0!important}
+.mjx-hero-title{font-size:40px;line-height:46px;letter-spacing:-.03em!important}
+@media (min-width:860px){.mjx-hero-title{font-size:64px;line-height:70px}}
+[dir=rtl] .mjx-hero-title{line-height:1.35;letter-spacing:0!important}
 
-/* ---------- Home sections ---------- */
+/* ---------- Home ---------- */
 .mjx-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.mjx-why-top{display:grid;gap:40px;align-items:end}
-@media (min-width:860px){.mjx-why-top{grid-template-columns:1fr 300px;gap:80px}}
-.mjx-stat-n{font-family:var(--font-display);font-size:64px;white-space:nowrap;line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
-@media (min-width:860px){.mjx-stat-n{font-size:96px}}
-[dir=rtl] .mjx-stat-n{letter-spacing:0}
-.mjx-colhead{display:none}
-@media (min-width:860px){.mjx-colhead{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-bottom:16px;font-size:14px;letter-spacing:.04em;color:#9BA3A0}}
-.mjx-row{display:grid;gap:8px;padding:28px 0;border-top:1px solid rgba(255,255,255,.12)}
-.mjx-row:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
-@media (min-width:860px){.mjx-row{grid-template-columns:1fr 1fr;gap:48px;align-items:baseline}}
-.mjx-pain,.mjx-fix{margin:0}
-.mjx-pain{font-size:17px;line-height:26px;color:#9BA3A0}
-.mjx-fix{font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.015em;color:#fff}
-[dir=rtl] .mjx-fix{letter-spacing:0}
-.mjx-svc{display:grid;gap:48px;align-items:center}
-@media (min-width:860px){.mjx-svc{grid-template-columns:1fr 1fr;gap:96px}.mjx-flip>:first-child{order:2}}
-.mjx-svc-lead{margin:0;font-size:21px;line-height:30px;font-weight:500;max-width:520px}
-.mjx-points{list-style:none;margin:0;padding:0;max-width:520px;counter-reset:mjx}
-.mjx-points li{counter-increment:mjx;display:grid;grid-template-columns:36px 1fr;padding:14px 0;border-top:1px solid var(--color-mj-line);font-size:16px;line-height:24px}
-.mjx-points li::before{content:counter(mjx,decimal-leading-zero);font-size:12px;line-height:24px;color:var(--color-mj-muted);font-variant-numeric:tabular-nums}
-.mjx-points li:last-child{border-bottom:1px solid var(--color-mj-line)}
-.mjx-svc-name{margin:0;font-size:30px;line-height:38px;font-weight:600;letter-spacing:-.022em}
-@media (min-width:860px){.mjx-svc-name{font-size:36px;line-height:44px}}
-[dir=rtl] .mjx-svc-name{letter-spacing:0;line-height:1.4}
-/* One palette (Hareem, 11 Dec): paper, sand and night only. Purple, green and mint bands map onto it. */
-main section.bg-\[\#5E3672\],main section.bg-\[\#0B4F47\]{background-color:var(--color-mj-night)!important}
-main section.bg-mj-mint{background-color:var(--color-mj-sand)!important}
 .mjx-sec-head{display:flex;flex-direction:column;gap:16px;max-width:640px;margin-bottom:64px}
 @media (min-width:860px){.mjx-sec-head{margin-bottom:96px}}
+
+/* The problem */
+.mjx-why-top{display:grid;gap:40px;align-items:end}
+@media (min-width:860px){.mjx-why-top{grid-template-columns:1fr 320px;gap:96px}}
+.mjx-stat-n{font-size:40px;line-height:46px;white-space:nowrap;font-weight:600;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums}
+@media (min-width:860px){.mjx-stat-n{font-size:48px;line-height:52px}}
+[dir=rtl] .mjx-stat-n{letter-spacing:0}
+.mjx-colhead{display:none}
+@media (min-width:860px){.mjx-colhead{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-bottom:16px;font-size:14px;line-height:20px;font-weight:500;color:#A9B0AD}}
+.mjx-row{display:grid;gap:4px;padding:24px 0;border-top:1px solid rgba(255,255,255,.14)}
+.mjx-row:last-child{border-bottom:1px solid rgba(255,255,255,.14)}
+@media (min-width:860px){.mjx-row{grid-template-columns:1fr 1fr;gap:48px;align-items:baseline}}
+.mjx-pain,.mjx-fix{margin:0}
+.mjx-pain{font-size:16px;line-height:26px;color:#A9B0AD}
+.mjx-fix{font-size:18px;line-height:28px;font-weight:600;color:#fff}
+
+/* Services: alternating rows, one idea each (DoorLoop pattern in the brief) */
 .mjx-svcs{display:flex;flex-direction:column;gap:96px}
 @media (min-width:860px){.mjx-svcs{gap:128px}}
-.mjx-svc-visual{display:flex;flex-direction:column;gap:32px}
-.mjx-photo{position:relative;width:100%;aspect-ratio:4/5;max-height:620px;overflow:hidden;border-radius:var(--mjx-radius)}
-.mjx-photo-wide{aspect-ratio:3/2}
-.mjx-stage{display:flex;align-items:center;justify-content:center;aspect-ratio:auto;max-height:none;padding:56px 0}
-@media (min-width:860px){.mjx-stage{aspect-ratio:4/5;max-height:620px;padding:0}}
+.mjx-svc{display:grid;gap:40px;align-items:center}
+@media (min-width:860px){.mjx-svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px}.mjx-flip>:first-child{order:2}}
+.mjx-svc-text{display:flex;flex-direction:column;gap:16px;max-width:480px}
+.mjx-svc-name{margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.015em}
+[dir=rtl] .mjx-svc-name{letter-spacing:0;line-height:1.5}
+.mjx-svc-lead{margin:0;font-size:18px;line-height:28px;color:var(--color-mj-muted)}
+.mjx-points{list-style:none;margin:8px 0 0;padding:0;counter-reset:mjx}
+.mjx-points li{counter-increment:mjx;display:grid;grid-template-columns:40px 1fr;padding:14px 0;border-top:1px solid var(--color-mj-line);font-size:16px;line-height:26px}
+.mjx-points li::before{content:counter(mjx,decimal-leading-zero);font-size:14px;line-height:26px;font-weight:600;color:var(--mj-primary);font-variant-numeric:tabular-nums}
+.mjx-points li:last-child{border-bottom:1px solid var(--color-mj-line)}
+.mjx-svc-text .mj-link{margin-top:8px}
+.mjx-svc-visual{display:flex;flex-direction:column;gap:32px;width:100%;max-width:520px;justify-self:center}
+/* Photos: the brand arch (round top, 16px bottom corners), sized to a 4:5 frame */
+.mjx-photo{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:50% 50% var(--r-card) var(--r-card)/40% 40% var(--r-card) var(--r-card);background:var(--color-mj-sand)}
+.mjx-photo-wide{aspect-ratio:3/2;border-radius:var(--r-card)}
+.mjx-stage{display:flex;align-items:center;justify-content:center}
+@media (max-width:859px){.mjx-stage{aspect-ratio:auto;padding:48px 0;border-radius:var(--r-card)}}
+.mjx-stage-shade{position:absolute;inset:0;background:rgba(10,9,7,.2)}
+.mjx-device{position:relative;width:min(264px,70%);border-radius:36px;background:#141716;padding:9px;box-shadow:0 24px 48px rgba(10,9,7,.35)}
+.mjx-device-screen{border-radius:28px;background:var(--color-mj-bg);color:var(--color-mj-ink);padding:22px 18px;display:flex;flex-direction:column;gap:12px}
 .mjx-device-screen p > span:last-child{white-space:nowrap}
-.mjx-stage-shade{position:absolute;inset:0;background:rgba(10,9,7,.15)}
-.mjx-device{position:relative;width:min(272px,72%);border-radius:36px;background:#141716;padding:10px;box-shadow:0 30px 60px rgba(10,9,7,.35)}
-.mjx-device-screen{border-radius:27px;background:var(--color-mj-bg);color:var(--color-mj-ink);padding:24px 18px;display:flex;flex-direction:column;gap:14px}
-.mjx-report{display:flex;flex-direction:column;gap:20px}
-.mjx-report-score{display:flex;align-items:center;gap:20px}
-.mjx-report-n{margin:0;font-size:56px;line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.mjx-report-of{font-size:20px;font-weight:500;letter-spacing:0;color:var(--color-mj-muted);margin-inline-start:4px}
-.mjx-meter{height:2px;background:var(--color-mj-line);overflow:hidden}
-.mjx-meter span{display:block;height:100%;background:var(--color-mj-ink);transition:width 1.2s var(--mjx-ease)}
+/* Expert review: one grouped card on sand */
+.mjx-report{display:flex;flex-direction:column;gap:20px;background:var(--color-mj-sand);border-radius:var(--r-card);padding:28px}
+@media (min-width:860px){.mjx-report{padding:40px}}
+.mjx-report-score{display:flex;align-items:center;gap:16px}
+.mjx-report-n{margin:0;font-size:48px;line-height:52px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mjx-report-of{font-size:18px;font-weight:500;letter-spacing:0;color:var(--color-mj-muted);margin-inline-start:4px}
+.mjx-meter{height:4px;border-radius:2px;background:var(--color-mj-line);overflow:hidden}
+.mjx-meter span{display:block;height:100%;background:var(--mj-primary);transition:width 1s var(--mjx-ease)}
 .mjx-report-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.mjx-report-cols p{margin:0;font-size:15px;line-height:26px}
-.mjx-report-cols .mjx-report-h{font-size:13px;font-weight:600;color:var(--color-mj-muted);margin-bottom:6px}
-.mjx-channels{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;row-gap:6px;line-height:1.3;font-size:21px;font-weight:600;letter-spacing:-.015em}
-[dir=rtl] .mjx-channels{letter-spacing:0}
-.mjx-channels li:not(:last-child)::after{content:"\00B7";margin-inline:14px;color:var(--color-mj-muted)}
-.mjx-stats{display:grid;gap:48px}
-@media (min-width:760px){.mjx-stats{grid-template-columns:repeat(3,1fr)}}
-.mjx-stat{padding-top:28px;border-top:1px solid rgba(255,255,255,.22)}
-.mjx-quotes{display:grid;gap:56px}
-@media (min-width:860px){.mjx-quotes{grid-template-columns:repeat(3,1fr);gap:48px}}
-.mjx-quote{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-top:28px;border-top:1px solid var(--color-mj-line)}
-.mjx-quote-text{margin:0;font-size:21px;line-height:31px;font-weight:500;letter-spacing:-.012em}
-[dir=rtl] .mjx-quote-text{letter-spacing:0}
-.mjx-topic{min-height:72px}
+.mjx-report-cols p{margin:0;font-size:16px;line-height:26px}
+.mjx-report-cols .mjx-report-h{font-size:14px;line-height:20px;font-weight:600;color:var(--color-mj-muted);margin-bottom:6px}
+/* Channels: one quiet line, no separators */
+.mjx-channels{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px;line-height:26px;font-weight:600}
 
-/* ---------- Motion: designed, not "fade everything in" ----------
-   Hero: photo settles, then the lines arrive one after another (80ms apart, ease-out).
-   Sections: content rises into place as it scrolls in, children staggered.
-   All of it is off when the visitor asks for reduced motion. */
-@keyframes mjxUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes mjxSettle{from{transform:scale(1.08)}to{transform:scale(1)}}
+/* Proof: deep teal, gold numbers */
+.mjx-stats{display:grid;gap:40px}
+@media (min-width:760px){.mjx-stats{grid-template-columns:repeat(3,1fr);gap:48px}}
+.mjx-stat{padding-top:24px;border-top:1px solid rgba(255,255,255,.22)}
+.mjx-quotes{display:grid;gap:48px}
+@media (min-width:860px){.mjx-quotes{grid-template-columns:repeat(3,1fr);gap:48px}}
+.mjx-quote{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding-top:24px;border-top:1px solid var(--color-mj-line)}
+.mjx-quote-text{margin:0;font-size:18px;line-height:28px;font-weight:500}
+.mjx-topic{min-height:72px}
+.mjx-cta-shade{background:linear-gradient(180deg,rgba(10,9,7,.55),rgba(10,9,7,.7))!important}
+/* Nothing under 14px (brief, type scale "Small") */
+.text-xs,.text-\[11px\],.text-\[12px\],.text-\[13px\]{font-size:14px!important;line-height:20px!important}
+
+/* ---------- Motion (point 5): fade and rise 16px, once; off with reduced motion ---------- */
+@keyframes mjxUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes mjxSettle{from{transform:scale(1.06)}to{transform:scale(1)}}
 @keyframes mjxFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:no-preference){
-  .mjx-hero-img{animation:mjxSettle 2.2s var(--mjx-ease) both}
-  .mjx-hero-shade{animation:mjxFade 1.2s ease-out both}
-  .mjx-hero h1 > span,.mjx-hero p,.mjx-hero .pt-2{animation:mjxUp .8s var(--mjx-ease) both}
-  .mjx-hero h1 > span:nth-child(1){animation-delay:.15s}
-  .mjx-hero h1 > span:nth-child(2){animation-delay:.23s}
-  .mjx-hero p{animation-delay:.38s}
-  .mjx-hero .pt-2{animation-delay:.46s}
+  .mjx-hero-img{animation:mjxSettle 1.8s var(--mjx-ease) both}
+  .mjx-hero-shade{animation:mjxFade .8s ease-out both}
+  .mjx-hero h1 > span,.mjx-hero p,.mjx-hero .pt-2{animation:mjxUp .5s var(--mjx-ease) both}
+  .mjx-hero h1 > span:nth-child(1){animation-delay:.1s}
+  .mjx-hero h1 > span:nth-child(2){animation-delay:.16s}
+  .mjx-hero p{animation-delay:.26s}
+  .mjx-hero .pt-2{animation-delay:.32s}
   @supports (animation-timeline:view()){
     main > section:not(.mjx-hero):not([data-key=q-hero]):not([data-key=contact-main]) > div > *:not([class*="translate"]){
-      animation:mjxUp linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
-    main > section > div > *:nth-child(2){animation-range:entry 4% entry 39%!important}
-    main > section > div > *:nth-child(3){animation-range:entry 8% entry 43%!important}
-    main > section > div > *:nth-child(4){animation-range:entry 12% entry 47%!important}
-    .mjx-row,.mjx-stat,.mjx-quote,.mjx-points li{animation:mjxUp linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+      animation:mjxUp linear both;animation-timeline:view();animation-range:entry 0% entry 30%}
+    .mjx-row,.mjx-stat,.mjx-quote,.mjx-points li{animation:mjxUp linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
   }
-  .mj-zoom img{transition:transform 1.2s var(--mjx-ease)}
+  .mj-zoom img{transition:transform .6s var(--mjx-ease)}
   .mj-zoom:hover img{transform:scale(1.03)}
 }
 </style>
@@ -355,7 +368,7 @@ window.MJ_IMAGES = {
         hero: {
           titleA: "Own it.",
           titleB: "We host it.",
-          sub: "Riyadh's short-stay experts. Your apartment, beautifully hosted. Your income, fully handled.",
+          sub: "Short-stay management for apartment owners in Riyadh. We list, price and host your apartment.",
           imgAlt: "A living room with warm evening lighting and a city view"
         },
         why: {
@@ -382,8 +395,8 @@ window.MJ_IMAGES = {
           ]
         },
         services: {
-          title: "Our services.",
-          sub: "Three ways we look after your apartment, and everyone who stays in it.",
+          title: "What we take care of.",
+          sub: "Three services, one team, from the first visit to every stay.",
           advisory: {
             name: "Expert advisory",
             title: "We provide an expert review of your apartment.",
@@ -407,10 +420,10 @@ window.MJ_IMAGES = {
           manage: {
             name: "Short-term rental management",
             title: "Every stay. Handled, start to finish.",
-            sub: "Pricing, bookings, guests, cleaning and licensing, handled by one team. You follow it all in your Owner Portal.",
+            sub: "Pricing, bookings, guests and licensing, handled by one team. You follow it all in your Owner Portal.",
             points: [
               "Licensed listings, and every guest registered in Shomoos",
-              "Check-in, cleaning and upkeep between stays",
+              "Check-in and guest care, day and night",
               "One statement for every stay on every channel",
               "Your Owner Portal, in English and Arabic"
             ],
@@ -430,8 +443,13 @@ window.MJ_IMAGES = {
             name: "Listing and marketing",
             title: "Seen everywhere guests book.",
             sub: "Listings that stand out from the apartments around yours, on the channels Riyadh's guests book on, and on our own site.",
-            channels: ["Airbnb", "Booking.com", "Gathern", "MyJurneez.com"],
-            imgAlt: "Bedroom of an apartment hosted by MyJurneez"
+            points: [
+              "A listing that stands out from the apartments around yours",
+              "Booked on one channel, closed on all the others",
+              "Listed again right after checkout"
+            ],
+            channels: ["Airbnb", "Booking.com", "Gathern", "Agoda", "MyJurneez.com"],
+            imgAlt: "A bedroom in soft daylight, with a painting above the bed"
           }
         },
         // DUMMY FIGURES: replace stats with real numbers from Hamza before the public launch.
@@ -1351,7 +1369,7 @@ window.MJ_IMAGES = {
         hero: {
           titleA: "شقتك ملكك.",
           titleB: "والاستضافة علينا.",
-          sub: "خبراء الإقامات القصيرة في الرياض. شقتك، باستضافة راقية. ودخلك، بلا عناء.",
+          sub: "إدارة الإقامات القصيرة لملاك الشقق في الرياض. نعرض شقتك ونسعّرها ونستضيف ضيوفها.",
           imgAlt: "صالة بإضاءة مسائية دافئة وإطلالة على المدينة"
         },
         why: {
@@ -1378,8 +1396,8 @@ window.MJ_IMAGES = {
           ]
         },
         services: {
-          title: "خدماتنا.",
-          sub: "ثلاث طرق نعتني بها بشقتك، وبكل من يقيم فيها.",
+          title: "ما نتولاه عنك.",
+          sub: "ثلاث خدمات وفريق واحد، من الزيارة الأولى إلى كل إقامة.",
           advisory: {
             name: "استشارات الخبراء",
             title: "نقدّم لك مراجعة خبير لشقتك.",
@@ -1403,10 +1421,10 @@ window.MJ_IMAGES = {
           manage: {
             name: "إدارة الإيجار قصير المدى",
             title: "كل إقامة. من البداية إلى النهاية.",
-            sub: "التسعير والحجوزات والضيوف والتنظيف والتراخيص، يتولاها فريق واحد. وتتابع كل ذلك من بوابة المالك.",
+            sub: "التسعير والحجوزات والضيوف والتراخيص، يتولاها فريق واحد. وتتابع كل ذلك من بوابة المالك.",
             points: [
               "إعلانات مرخّصة، وكل ضيف مسجّل في شموس",
-              "تسجيل الدخول والتنظيف والصيانة بين الإقامات",
+              "تسجيل الدخول ورعاية الضيوف، ليلاً ونهاراً",
               "كشف حساب واحد لكل إقامة على كل منصة",
               "بوابة المالك، بالعربية والإنجليزية"
             ],
@@ -1426,8 +1444,13 @@ window.MJ_IMAGES = {
             name: "العرض والتسويق",
             title: "حاضرة حيث يحجز الضيوف.",
             sub: "إعلانات تتميّز عن الشقق المحيطة بشقتك، على المنصات التي يحجز منها ضيوف الرياض، وعلى موقعنا.",
-            channels: ["Airbnb", "Booking.com", "Gathern", "MyJurneez.com"],
-            imgAlt: "غرفة نوم في شقة تستضيف فيها MyJurneez الضيوف"
+            points: [
+              "إعلان يتميّز عن الشقق المحيطة بشقتك",
+              "يُحجز على منصة، فيُغلق على بقية المنصات",
+              "يُعرض من جديد فور مغادرة الضيف"
+            ],
+            channels: ["Airbnb", "Booking.com", "Gathern", "Agoda", "MyJurneez.com"],
+            imgAlt: "غرفة نوم بإضاءة نهارية ناعمة ولوحة فوق السرير"
           }
         },
         // DUMMY FIGURES: replace stats with real numbers from Hamza before the public launch.
@@ -4993,9 +5016,9 @@ window.MJ_IMAGES = {
   // Type scale (desktop / phone). Negative tracking is Latin-only.
   var H = {
     display: 'text-[40px] leading-[46px] min-[860px]:text-[64px] min-[860px]:leading-[70px] short:text-[34px]! short:leading-[40px]! font-semibold tracking-[-1.8px] rtl:tracking-normal text-balance',
-    big: 'text-[30px] leading-[38px] min-[860px]:text-[48px] min-[860px]:leading-[56px] font-semibold tracking-[-1.2px] rtl:tracking-normal text-balance',
-    h1: 'text-[30px] leading-[38px] min-[860px]:text-[48px] min-[860px]:leading-[56px] font-semibold tracking-[-1.2px] rtl:tracking-normal text-balance',
-    lead: 'text-[18px] leading-[28px] min-[860px]:text-[19px] min-[860px]:leading-[30px]',
+    big: 'text-[30px] leading-[38px] min-[860px]:text-[40px] min-[860px]:leading-[48px] font-semibold tracking-[-0.8px] rtl:tracking-normal text-balance',
+    h1: 'text-[30px] leading-[38px] min-[860px]:text-[40px] min-[860px]:leading-[48px] font-semibold tracking-[-0.8px] rtl:tracking-normal text-balance',
+    lead: 'text-[18px] leading-[28px]',
   };
 
   // Dark overlay behind text on photos (darkest where the text sits).
@@ -5016,13 +5039,15 @@ window.MJ_IMAGES = {
   }
 
   /** Full-bleed photo band with the page's closing "Book a demo". */
+  // Riyadh at night, Unsplash License (unsplash.com/photos/vAkHAP27QMk, by Saif Aldhaher). The same closing scene on every page.
+  var CTA_SRC = 'https://images.unsplash.com/photo-1663900108404-a05e8bf82cda?auto=format&fit=crop&q=80';
   function finalCta(t, image, title, sub) {
     return html`<section data-key="final-cta" class="relative overflow-hidden">
-      ${img(image, '', 'absolute inset-0 w-full h-full object-cover')}
-      <div aria-hidden="true" class="absolute inset-0 bg-[rgba(6,34,31,0.8)]"></div>
+      ${MJ.raw('<img class="absolute inset-0 w-full h-full object-cover" alt="" loading="lazy" decoding="async" src="' + CTA_SRC + '&w=1600" srcset="' + CTA_SRC + '&w=800 800w, ' + CTA_SRC + '&w=1600 1600w, ' + CTA_SRC + '&w=2400 2400w" sizes="100vw">')}
+      <div aria-hidden="true" class="absolute inset-0 bg-[rgba(6,34,31,0.8)] mjx-cta-shade"></div>
       <div class="${WRAP + ' relative py-24 min-[860px]:py-36 flex flex-col items-center text-center gap-5 text-white'}">
         <h2 class="${H.big + ' max-w-[820px]'}">${title}</h2>
-        <p class="text-[18px] leading-[28px] min-[860px]:text-[19px] min-[860px]:leading-[30px] text-[#E7EFEC]">${sub}</p>
+        <p class="text-[18px] leading-[28px] text-[#E7EFEC]">${sub}</p>
         <button type="button" data-click="owner:demo" class="mj-btn mj-btn-gold mt-2">${t.nav.bookDemo}</button>
       </div>
     </section>`;
@@ -5219,7 +5244,7 @@ window.MJ_IMAGES = {
             <span class="block">${c.titleA}</span>
             <span class="block text-[#E8C57E]">${c.titleB}</span>
           </h1>
-          <p class="text-[18px] leading-[28px] min-[860px]:text-[20px] min-[860px]:leading-[30px] text-[#E7EFEC] max-w-[560px]">${c.sub}</p>
+          <p class="text-[18px] leading-[28px] text-[#E7EFEC] max-w-[520px]">${c.sub}</p>
           <div class="pt-2">
             <button type="button" data-click="owner:demo" data-dock-cta class="mj-btn mj-btn-gold">${t.nav.bookDemo}</button>
           </div>
@@ -5241,8 +5266,8 @@ window.MJ_IMAGES = {
           </div>
           <div data-key="why-stat" class="mjx-stat-block">
             <p class="mjx-stat-n text-[#E8C57E]" dir="ltr"><span data-count="${c.statValue}">${on ? c.statValue : 0}</span>%</p>
-            <p class="text-[17px] font-semibold mt-3">${c.statLabel}</p>
-            <p class="text-[13px] leading-5 text-[#9BA3A0] mt-1">${c.statSource}</p>
+            <p class="text-base font-semibold mt-3">${c.statLabel}</p>
+            <p class="text-sm text-[#A9B0AD] mt-1">${c.statSource}</p>
           </div>
         </div>
         <div>
@@ -5267,22 +5292,22 @@ window.MJ_IMAGES = {
   }
 
   function serviceText(c, extra) {
-    return html`<div class="flex flex-col gap-6">
+    return html`<div class="mjx-svc-text">
       <h3 class="mjx-svc-name">${c.name}</h3>
       <p class="mjx-svc-lead">${c.title}</p>
-      <p class="${H.lead + ' text-mj-muted max-w-[520px]'}">${c.sub}</p>
       ${extra}
     </div>`;
   }
 
-  /** The expert review, set as an open summary under the building photo: no card, one colour. */
+  /** The expert review report: one grouped card (brief point 9 allows a box for grouped information). */
   function report(c, on) {
     return html`<div data-key="report" class="mjx-report">
+      <p class="text-sm font-semibold text-mj-muted">${c.report}</p>
       <div class="mjx-report-score">
         <p class="mjx-report-n" dir="ltr"><span data-count="${SCORE}">${on ? SCORE : 0}</span><span class="mjx-report-of">/100</span></p>
         <div>
           <p class="font-semibold">${c.score}</p>
-          <p class="text-[15px] text-mj-muted">${c.criteria}</p>
+          <p class="text-sm text-mj-muted">${c.criteria}</p>
         </div>
       </div>
       <div class="mjx-meter" aria-hidden="true"><span style="${'width:' + (on ? SCORE : 0) + '%'}"></span></div>
@@ -5303,24 +5328,28 @@ window.MJ_IMAGES = {
     </div>`;
   }
 
-  // Unsplash License photo (unsplash.com/photos/_69P2RNNGas), until our own shoot is ready.
-  var STAGE_SRC = 'https://images.unsplash.com/photo-1721301856985-8139ee289052?auto=format&fit=crop&q=80';
-  function STAGE_IMG(alt) {
-    return '<img class="absolute inset-0 w-full h-full object-cover" alt="' + MJ.esc(alt) + '" loading="lazy" decoding="async" src="' + STAGE_SRC + '&w=900" srcset="' + STAGE_SRC + '&w=600 600w, ' + STAGE_SRC + '&w=900 900w, ' + STAGE_SRC + '&w=1300 1300w" sizes="(min-width:860px) 560px, 100vw">';
+  // Unsplash License photos (unsplash.com/photos/<id>), until our own photo shoot is ready.
+  var PHOTO = {
+    stage: 'https://images.unsplash.com/photo-1721301856985-8139ee289052', // _69P2RNNGas
+    room: 'https://images.unsplash.com/photo-1698927100805-2a32718a7e05', // MCnKRqMb9bE
+  };
+  function photo(src, alt) {
+    var u = src + '?auto=format&fit=crop&q=80';
+    return MJ.raw('<img class="absolute inset-0 w-full h-full object-cover" alt="' + MJ.esc(alt) + '" loading="lazy" decoding="async" src="' + u + '&w=900" srcset="' + u + '&w=600 600w, ' + u + '&w=900 900w, ' + u + '&w=1300 1300w" sizes="(min-width:860px) 520px, 100vw">');
   }
 
-  /** The Owner Portal on a phone, shown over a photo of the apartment it runs. */
+  /** The Owner Portal on a phone, shown over an apartment photo. */
   function portal(c) {
     return html`<div class="mjx-device">
       <div class="mjx-device-screen">
-        <p class="text-[13px] text-mj-muted">${c.portal}</p>
-        <p class="text-[21px] leading-7 font-semibold">${c.portalTitle}</p>
+        <p class="text-sm text-mj-muted">${c.portal}</p>
+        <p class="text-[18px] leading-7 font-semibold">${c.portalTitle}</p>
         <div class="flex flex-col">
           ${c.portalRows.map(function (r, i) {
             return html`<p data-key="${'r' + i}" class="flex justify-between gap-3 text-sm py-3 border-t border-mj-line"><span>${r.a}</span><span class="font-semibold text-end" dir="auto">${r.b}</span></p>`;
           })}
         </div>
-        <p class="text-[13px] leading-[19px] text-mj-muted">${c.portalNote}</p>
+        <p class="text-sm text-mj-muted">${c.portalNote}</p>
       </div>
     </div>`;
   }
@@ -5339,17 +5368,14 @@ window.MJ_IMAGES = {
         <div class="mjx-svcs">
           <div data-key="svc-advisory" class="mjx-svc">
             ${serviceText(a, html`${points(a.points)}<button type="button" data-click="owner:go" data-page="how" class="mj-link self-start">${a.link}</button>`)}
-            <div class="mjx-svc-visual">
-              <div class="mj-zoom mjx-photo mjx-photo-wide">${U.img(IMG.entrance, a.imgAlt, 'absolute inset-0 w-full h-full object-cover')}</div>
-              ${report(a, s.scoreOn)}
-            </div>
+            <div class="mjx-svc-visual">${report(a, s.scoreOn)}</div>
           </div>
 
           <div data-key="svc-manage" class="mjx-svc mjx-flip">
             ${serviceText(m, points(m.points))}
             <div class="mjx-svc-visual">
               <div class="mjx-photo mjx-stage">
-                ${MJ.raw(STAGE_IMG(m.imgAlt))}
+                ${photo(PHOTO.stage, m.imgAlt)}
                 <div aria-hidden="true" class="mjx-stage-shade"></div>
                 ${portal(m)}
               </div>
@@ -5357,13 +5383,13 @@ window.MJ_IMAGES = {
           </div>
 
           <div data-key="svc-listing" class="mjx-svc">
-            ${serviceText(l, html`<ul class="mjx-channels" aria-label="${l.name}">
+            ${serviceText(l, html`${points(l.points)}<ul class="mjx-channels" aria-label="${l.name}">
               ${l.channels.map(function (ch) {
                 return html`<li>${ch}</li>`;
               })}
             </ul>`)}
             <div class="mjx-svc-visual">
-              <div class="mj-zoom mjx-photo">${U.img(IMG.main, l.imgAlt, 'absolute inset-0 w-full h-full object-cover')}</div>
+              <div class="mj-zoom mjx-photo">${photo(PHOTO.room, l.imgAlt)}</div>
             </div>
           </div>
         </div>
@@ -5374,7 +5400,7 @@ window.MJ_IMAGES = {
   function impact(t, s) {
     var c = t.home.impact;
     var on = s.impactOn;
-    return html`<section data-key="impact" class="${'bg-mj-night text-white ' + SEC}">
+    return html`<section data-key="impact" class="${'bg-[#0B4F47] text-white ' + SEC}">
       <div class="${WRAP + ' flex flex-col gap-14'}">
         <h2 class="${H.big}">${c.title}</h2>
         <div data-key="impact-figures" class="mjx-stats">
@@ -5382,11 +5408,11 @@ window.MJ_IMAGES = {
             var decimals = String(st.value).indexOf('.') > -1 ? 1 : 0;
             return html`<div data-key="${'s' + i}" class="mjx-stat">
               <p class="mjx-stat-n text-[#E8C57E]" dir="${t === MJ.data.COPY.ar ? 'rtl' : 'ltr'}">${st.prefix || ''}<span data-count="${st.value}" data-decimals="${decimals}">${on ? st.value : 0}</span>${st.suffix}</p>
-              <p class="text-[17px] leading-6 text-[#C9CFCC] mt-3">${st.label}</p>
+              <p class="text-base text-[#D5E4E0] mt-2">${st.label}</p>
             </div>`;
           })}
         </div>
-        <p class="text-lg leading-7 text-[#C9CFCC] max-w-[760px]">${c.clients}</p>
+        <p class="text-lg leading-7 text-[#D5E4E0] max-w-[760px]">${c.clients}</p>
       </div>
     </section>`;
   }
@@ -5519,36 +5545,36 @@ window.MJ_IMAGES = {
 
   function howReview(t) {
     var c = t.how.review;
-    return html`<section id="how-review" data-key="review" class="${'scroll-mt-[72px] overflow-hidden ' + SEC}">
+    return html`<section id="how-review" data-key="review" class="${'scroll-mt-[72px] bg-[#5E3672] text-white overflow-hidden ' + SEC}">
       <div class="${WRAP + ' flex flex-col min-[860px]:flex-row gap-12 min-[860px]:gap-20 min-[860px]:items-center'}">
         <div class="flex-1 flex flex-col gap-10">
           <div class="flex flex-col gap-4">
             <h2 class="${H.big}">${c.title}</h2>
-            <p class="text-lg leading-7 text-mj-muted max-w-[520px]">${c.sub}</p>
+            <p class="text-lg leading-7 text-[#E3D7EB] max-w-[520px]">${c.sub}</p>
           </div>
           <div class="grid grid-cols-1 min-[560px]:grid-cols-2 gap-8">
             ${c.items.map(function (it, i) {
               return html`<div data-key="${'i' + i}" class="flex gap-4">
                 <div>
                   <p class="text-[19px] font-semibold">${it.t}</p>
-                  <p class="text-[15px] leading-[22px] text-mj-muted mt-1">${it.x}</p>
+                  <p class="text-[15px] leading-[22px] text-[#E3D7EB] mt-1">${it.x}</p>
                 </div>
               </div>`;
             })}
           </div>
         </div>
         <div class="w-full min-[860px]:w-[420px] min-[860px]:shrink-0">
-          <div class="flex flex-col gap-5">
+          <div class="mj-float bg-mj-surface text-mj-ink rounded-2xl p-7 min-[860px]:p-8 flex flex-col gap-5 shadow-[0_40px_80px_rgba(0,0,0,0.35)]">
             <div class="flex justify-between items-center gap-3">
-              <p class="text-sm font-semibold text-mj-muted">${c.report}</p>
+              <p class="text-sm font-semibold text-mj-purple-ink">${c.report}</p>
             </div>
-            <p class="mjx-report-n"><span dir="ltr">82<span class="text-[20px] text-mj-muted font-medium"> / 100</span></span></p>
+            <p class="text-[64px] leading-[64px] font-bold text-mj-purple-deep"><span dir="ltr">82<span class="text-[20px] text-mj-muted font-medium"> / 100</span></span></p>
             <div class="flex flex-col">
               ${c.rows.map(function (r, i) {
-                return html`<p data-key="${'row' + i}" class="flex justify-between gap-4 text-[15px] py-2.5 border-t border-mj-line"><span>${r.a}</span><span class="${'font-semibold ' + (r.good ? 'text-mj-ink' : 'text-mj-muted')}">${r.b}</span></p>`;
+                return html`<p data-key="${'row' + i}" class="flex justify-between gap-4 text-[15px] py-2.5 border-t border-mj-line"><span>${r.a}</span><span class="${'font-semibold ' + (r.good ? 'text-mj-teal-ink' : 'text-mj-gold-ink')}">${r.b}</span></p>`;
               })}
             </div>
-            <p class="text-sm leading-[21px] text-mj-muted pt-4 border-t border-mj-line">${c.note}</p>
+            <p class="text-sm leading-[21px] text-mj-muted bg-mj-lilac rounded-lg px-3.5 py-3">${c.note}</p>
           </div>
         </div>
       </div>
@@ -5634,7 +5660,7 @@ window.MJ_IMAGES = {
           <div role="tablist" aria-label="${c.tabsLabel}" aria-orientation="vertical" class="flex flex-col border-t border-mj-mint-line">
             ${c.tabs.map(function (tb, i) {
               var on = i === s.tab;
-              return html`<button type="button" role="tab" data-key="${'t' + i}" aria-selected="${on ? 'true' : 'false'}" tabindex="${on ? '0' : '-1'}" data-click="how:tab" data-tab="${i}" class="${'w-full flex items-center px-5 py-4 border-b border-mj-line border-s-[3px] text-start text-[18px] font-semibold cursor-pointer transition-colors ' + (on ? 'border-s-mj-teal-ink text-mj-ink' : 'border-s-transparent text-mj-ink3 hover:bg-mj-sand')}">${tb.label}</button>`;
+              return html`<button type="button" role="tab" data-key="${'t' + i}" aria-selected="${on ? 'true' : 'false'}" tabindex="${on ? '0' : '-1'}" data-click="how:tab" data-tab="${i}" class="${'w-full flex items-center px-5 py-4 border-b border-mj-line border-s-[3px] text-start text-[18px] font-semibold cursor-pointer transition-colors ' + (on ? 'border-s-mj-teal-ink bg-mj-surface text-mj-ink' : 'border-s-transparent text-mj-ink3 hover:bg-mj-sand')}">${tb.label}</button>`;
             })}
           </div>
         </div>
