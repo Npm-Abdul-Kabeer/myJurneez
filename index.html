@@ -835,7 +835,7 @@ main [data-key=why-stat] p.text-sm:not(#x){font-size:14px!important;line-height:
   main section[data-key=contact-main]>div:first-child{transition:top .55s var(--hv-ease),height .55s var(--hv-ease)}
 }
 </style>
-<script>(function(){var r=document.documentElement,seen=0;if(matchMedia("(prefers-reduced-motion: reduce)").matches){r.classList.add("hv-still");return}try{seen=sessionStorage.getItem("mj-intro");sessionStorage.setItem("mj-intro","1")}catch(e){}if(!seen)r.classList.add("hv-intro")})()</script></head>
+<script>document.documentElement.classList.add(matchMedia("(prefers-reduced-motion: reduce)").matches ? "hv-still" : "hv-intro")</script></head>
   <body class="bg-mj-bg text-mj-ink antialiased selection:bg-[#12786C] selection:text-white"><div id="hv-intro" aria-hidden="true"><div class="hv-intro-mark"><span class="hv-intro-word"><span style="--i:0">M</span><span style="--i:1">y</span><span style="--i:2">J</span><span style="--i:3">u</span><span style="--i:4">r</span><span style="--i:5">n</span><span style="--i:6">e</span><span style="--i:7">e</span><span style="--i:8">z</span></span><i></i><small>Elevated stays · Riyadh</small></div></div>
 
     <div id="root"></div>
