@@ -253,8 +253,8 @@ body{font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-render
 [dir=rtl] .mjx-svc-name{letter-spacing:0;line-height:1.5}
 .mjx-svc-lead{margin:0;font-size:18px;line-height:28px;color:var(--color-mj-muted)}
 .mjx-points{list-style:none;margin:8px 0 0;padding:0;counter-reset:mjx}
-.mjx-points li{counter-increment:mjx;display:grid;grid-template-columns:40px 1fr;padding:14px 0;border-top:1px solid var(--color-mj-line);font-size:16px;line-height:26px}
-.mjx-points li::before{content:counter(mjx,decimal-leading-zero);font-size:14px;line-height:26px;font-weight:600;color:var(--mj-primary);font-variant-numeric:tabular-nums}
+.mjx-points li{display:grid;grid-template-columns:32px 1fr;padding:14px 0;border-top:1px solid var(--color-mj-line);font-size:16px;line-height:26px}
+.mjx-points li::before{content:"";width:18px;height:26px;background:var(--mj-primary);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat}
 .mjx-points li:last-child{border-bottom:1px solid var(--color-mj-line)}
 .mjx-svc-text .mj-link{margin-top:8px}
 .mjx-svc-visual{display:flex;flex-direction:column;gap:32px;width:100%;max-width:520px;justify-self:center}
@@ -292,6 +292,38 @@ body{font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-render
 .mjx-faq-head{padding-top:64px}
 .mjx-faq-list{padding:48px 0 64px}
 @media (min-width:860px){.mjx-faq-head{padding-top:96px}.mjx-faq-list{padding:64px 0 128px}}
+/* The problem: on your own vs with us */
+.mjx-compare{display:grid;gap:16px}
+@media (min-width:860px){.mjx-compare{grid-template-columns:1fr 1fr;gap:24px}}
+.mjx-col{border-radius:var(--r-card);padding:28px}
+@media (min-width:860px){.mjx-col{padding:40px}}
+.mjx-col-own{border:1px solid #DDD5C8}
+.mjx-col-mj{background:var(--mj-primary-deep);color:#fff}
+.mjx-col-h{margin:0 0 8px;font-size:18px!important;line-height:28px;font-weight:600!important;letter-spacing:0!important}
+.mjx-col ul{list-style:none;margin:0;padding:0}
+.mjx-col li{display:grid;grid-template-columns:32px 1fr;padding:14px 0;border-top:1px solid #DDD5C8;font-size:16px;line-height:26px}
+.mjx-col-mj li{border-top-color:rgba(255,255,255,.16);font-weight:600}
+.mjx-col li::before{content:"";width:18px;height:26px;background:currentColor;-webkit-mask:var(--ic) center/18px no-repeat;mask:var(--ic) center/18px no-repeat}
+.mjx-col-own li{color:var(--color-mj-muted)}
+.mjx-col-own li::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E")}
+.mjx-col-mj li::before{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");background:var(--mj-gold-on-dark)}
+/* Services: numbered index */
+.mjx-svc-num{margin:0;font-size:14px;line-height:20px;font-weight:600;color:var(--mj-primary);font-variant-numeric:tabular-nums}
+.mjx-svc-index{list-style:none;margin:-32px 0 80px;padding:0;display:grid;border-top:1px solid var(--color-mj-line)}
+@media (min-width:860px){.mjx-svc-index{grid-template-columns:repeat(3,1fr);gap:32px;border-top:0;margin:-48px 0 96px}.mjx-svc-index li{border-top:1px solid var(--color-mj-line)}}
+.mjx-svc-index li{border-bottom:1px solid var(--color-mj-line)}
+@media (min-width:860px){.mjx-svc-index li{border-bottom:0}}
+.mjx-svc-index a{display:flex;flex-direction:column;gap:4px;padding:20px 0;font-size:18px;line-height:28px;font-weight:600;color:inherit;text-decoration:none;transition:color .1s}
+.mjx-svc-index a:hover{color:var(--mj-primary)}
+.mjx-svc{scroll-margin-top:96px}
+/* How we work: stages side by side */
+.mjx-stages{list-style:none;margin:0;padding:0;display:grid;gap:56px}
+@media (min-width:860px){.mjx-stages{grid-template-columns:repeat(3,1fr);gap:40px}}
+.mjx-stage-col{display:flex;flex-direction:column;gap:12px}
+.mjx-stage-img{aspect-ratio:4/3;border-radius:var(--r-card);overflow:hidden;margin-bottom:12px;background:var(--color-mj-sand)}
+/* Contact details strip */
+.mjx-contact-strip{display:grid;gap:32px;align-items:center}
+@media (min-width:760px){.mjx-contact-strip{grid-template-columns:auto 1fr;column-gap:96px;justify-content:start}}
 /* Filter pills (brief: full round for pills) */
 .mjx-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--color-mj-line);background:transparent;color:var(--color-mj-ink);font-size:16px;font-weight:600;cursor:pointer;transition:background-color .1s,border-color .1s,color .1s}
 .mjx-pill:hover{border-color:var(--mj-primary);color:var(--mj-primary)}
@@ -383,8 +415,8 @@ window.MJ_IMAGES = {
           sub: "Most short-stay apartments in Riyadh sit empty more than half the time. Hand us the job. We fill the nights.",
           statValue: 42,
           statLabel: "Average occupancy in Riyadh",
-          statSource: "AirDNA, 10,019 active listings, 12 months to October 2026.",
-          painHead: "Hosting it yourself",
+          statSource: "Source: AirDNA, 10,019 Riyadh listings, Nov 2025 to Oct 2026.",
+          painHead: "On your own",
           fixHead: "With MyJurneez",
           rows: [
             {
@@ -403,7 +435,7 @@ window.MJ_IMAGES = {
         },
         services: {
           title: "What we take care of.",
-          sub: "Three services, one team, from the first visit to every stay.",
+          sub: "Three services from one team, from the first visit to every stay.",
           advisory: {
             name: "Expert advisory",
             title: "We provide an expert review of your apartment.",
@@ -471,7 +503,7 @@ window.MJ_IMAGES = {
         },
         // PLACEHOLDER: lorem ipsum testimonials, replace with real quotes, names and photos.
         voices: {
-          title: "In their words.",
+          title: "What our clients say.",
           items: [
             {
               quote: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
@@ -573,7 +605,7 @@ window.MJ_IMAGES = {
         stay: {
           label: "Stages 2 to 4 · Every stay, automatically",
           title: "Follow one stay through your apartment.",
-          sub: "Tap the glowing points to see what happens at each stage.",
+          sub: "From the listing to checkout, here is what we do on every stay.",
           tabsLabel: "Stages",
           prev: "Previous stage",
           next: "Next stage",
@@ -1038,7 +1070,7 @@ window.MJ_IMAGES = {
         sentDistrict: "District:",
         sentUnits: "Apartments:",
         sentLink: "While you wait, see how we work",
-        whatsapp: "WhatsApp",
+        whatsapp: "Phone and WhatsApp",
         scan: "Scan with your phone",
         qrAlt: "QR code that opens a WhatsApp chat with MyJurneez",
         phoneLabel: "Phone",
@@ -1384,8 +1416,8 @@ window.MJ_IMAGES = {
           sub: "معظم شقق الإقامة القصيرة في الرياض تبقى فارغة أكثر من نصف الوقت. سلّمنا المهمة، ونحن نملأ الليالي.",
           statValue: 42,
           statLabel: "متوسط الإشغال في الرياض",
-          statSource: "AirDNA، ‏10,019 إعلاناً نشطاً، خلال 12 شهراً حتى أكتوبر 2026.",
-          painHead: "الاستضافة بنفسك",
+          statSource: "المصدر: AirDNA، ‏10,019 إعلاناً في الرياض، من نوفمبر 2025 إلى أكتوبر 2026.",
+          painHead: "بنفسك",
           fixHead: "مع MyJurneez",
           rows: [
             {
@@ -1404,7 +1436,7 @@ window.MJ_IMAGES = {
         },
         services: {
           title: "ما نتولاه عنك.",
-          sub: "ثلاث خدمات وفريق واحد، من الزيارة الأولى إلى كل إقامة.",
+          sub: "ثلاث خدمات من فريق واحد، من الزيارة الأولى إلى كل إقامة.",
           advisory: {
             name: "استشارات الخبراء",
             title: "نقدّم لك مراجعة خبير لشقتك.",
@@ -1472,7 +1504,7 @@ window.MJ_IMAGES = {
         },
         // PLACEHOLDER: lorem ipsum testimonials, replace with real quotes, names and photos.
         voices: {
-          title: "بكلماتهم.",
+          title: "ماذا يقول عملاؤنا.",
           items: [
             {
               quote: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
@@ -1574,7 +1606,7 @@ window.MJ_IMAGES = {
         stay: {
           label: "المراحل 2 إلى 4 · مع كل إقامة، تلقائياً",
           title: "تابع إقامة واحدة داخل شقتك.",
-          sub: "اضغط على النقاط المضيئة لترى ما يحدث في كل مرحلة.",
+          sub: "من الإعلان حتى المغادرة، هذا ما نقوم به في كل إقامة.",
           tabsLabel: "المراحل",
           prev: "المرحلة السابقة",
           next: "المرحلة التالية",
@@ -2039,7 +2071,7 @@ window.MJ_IMAGES = {
         sentDistrict: "الحي:",
         sentUnits: "عدد الشقق:",
         sentLink: "إلى ذلك الحين، تعرّف على طريقة عملنا",
-        whatsapp: "واتساب",
+        whatsapp: "الهاتف والواتساب",
         scan: "امسح الرمز بجوالك",
         qrAlt: "رمز QR يفتح محادثة واتساب مع MyJurneez",
         phoneLabel: "الهاتف",
@@ -4976,7 +5008,6 @@ window.MJ_IMAGES = {
 
           <div class="pt-6 flex flex-col min-[860px]:flex-row items-start min-[860px]:items-center justify-between gap-4 text-sm text-[#C9DDD8]">
             <span>${t.footer.rights}</span>
-            <span>${t.footer.compliance}</span>
             ${t.footer.social.length > 0 && html`<span class="flex flex-wrap gap-x-5 gap-y-1"><span class="font-semibold text-white">${t.footer.followTitle}</span>${t.footer.social.map(function (x) {
               return html`<span>${x}</span>`;
             })}</span>`}
@@ -5260,31 +5291,36 @@ window.MJ_IMAGES = {
     </section>`;
   }
 
-  /** Why owners need us: the Riyadh figure, then each problem next to what we do about it. */
+  /** Why owners need us: the Riyadh figure, then hosting on your own next to hosting with us. */
   function why(t, s) {
     var c = t.home.why;
     var on = s.statsOn;
-    return html`<section data-key="why" class="${'bg-mj-night text-white ' + SEC}">
-      <div class="${WRAP + ' flex flex-col gap-14'}">
+    return html`<section data-key="why" class="${'bg-mj-sand ' + SEC}">
+      <div class="${WRAP + ' flex flex-col gap-14 min-[860px]:gap-16'}">
         <div class="mjx-why-top">
-          <div class="flex flex-col gap-5">
+          <div class="flex flex-col gap-4">
             <h2 class="${H.big + ' max-w-[640px]'}">${c.title}</h2>
-            <p class="${H.lead + ' text-[#C9CFCC] max-w-[560px]'}">${c.sub}</p>
+            <p class="${H.lead + ' text-mj-muted max-w-[560px]'}">${c.sub}</p>
           </div>
-          <div data-key="why-stat" class="mjx-stat-block">
-            <p class="mjx-stat-n text-[#E8C57E]" dir="ltr"><span data-count="${c.statValue}">${on ? c.statValue : 0}</span>%</p>
-            <p class="text-base font-semibold mt-3">${c.statLabel}</p>
-            <p class="text-sm text-[#A9B0AD] mt-1">${c.statSource}</p>
+          <div data-key="why-stat">
+            <p class="mjx-stat-n text-mj-teal-ink" dir="ltr"><span data-count="${c.statValue}">${on ? c.statValue : 0}</span>%</p>
+            <p class="text-base font-semibold mt-2">${c.statLabel}</p>
+            <p class="text-sm text-mj-muted mt-1">${c.statSource}</p>
           </div>
         </div>
-        <div>
-          <div class="mjx-colhead" aria-hidden="true"><span>${c.painHead}</span><span class="text-[#E8C57E]">${c.fixHead}</span></div>
-          ${c.rows.map(function (r, i) {
-            return html`<div data-key="${'w' + i}" class="mjx-row">
-              <p class="mjx-pain"><span class="mjx-sr">${c.painHead}: </span><span>${r.pain}</span></p>
-              <p class="mjx-fix"><span class="mjx-sr">${c.fixHead}: </span><span>${r.fix}</span></p>
-            </div>`;
-          })}
+        <div class="mjx-compare">
+          <div class="mjx-col mjx-col-own">
+            <h3 class="mjx-col-h">${c.painHead}</h3>
+            <ul>${c.rows.map(function (r, i) {
+              return html`<li data-key="${'o' + i}">${r.pain}</li>`;
+            })}</ul>
+          </div>
+          <div class="mjx-col mjx-col-mj">
+            <h3 class="mjx-col-h">${c.fixHead}</h3>
+            <ul>${c.rows.map(function (r, i) {
+              return html`<li data-key="${'m' + i}">${r.fix}</li>`;
+            })}</ul>
+          </div>
         </div>
       </div>
     </section>`;
@@ -5298,8 +5334,9 @@ window.MJ_IMAGES = {
     </ul>`;
   }
 
-  function serviceText(c, extra) {
+  function serviceText(c, extra, n) {
     return html`<div class="mjx-svc-text">
+      <p class="mjx-svc-num" aria-hidden="true">${n}</p>
       <h3 class="mjx-svc-name">${c.name}</h3>
       <p class="mjx-svc-lead">${c.title}</p>
       ${extra}
@@ -5372,14 +5409,19 @@ window.MJ_IMAGES = {
           <h2 class="${H.big}">${c.title}</h2>
           <p class="${H.lead + ' text-mj-muted'}">${c.sub}</p>
         </header>
+        <ol class="mjx-svc-index">
+          ${[['svc-advisory', a], ['svc-manage', m], ['svc-listing', l]].map(function (x, i) {
+            return html`<li data-key="${'i' + i}"><a href="${'#' + x[0]}"><span class="mjx-svc-num">${'0' + (i + 1)}</span><span>${x[1].name}</span></a></li>`;
+          })}
+        </ol>
         <div class="mjx-svcs">
-          <div data-key="svc-advisory" class="mjx-svc">
-            ${serviceText(a, html`${points(a.points)}<button type="button" data-click="owner:go" data-page="how" class="mj-link self-start">${a.link}</button>`)}
+          <div data-key="svc-advisory" id="svc-advisory" class="mjx-svc">
+            ${serviceText(a, html`${points(a.points)}<button type="button" data-click="owner:go" data-page="how" class="mj-link self-start">${a.link}</button>`, '01')}
             <div class="mjx-svc-visual">${report(a, s.scoreOn)}</div>
           </div>
 
-          <div data-key="svc-manage" class="mjx-svc mjx-flip">
-            ${serviceText(m, points(m.points))}
+          <div data-key="svc-manage" id="svc-manage" class="mjx-svc mjx-flip">
+            ${serviceText(m, points(m.points), '02')}
             <div class="mjx-svc-visual">
               <div class="mjx-photo mjx-stage">
                 ${photo(PHOTO.stage, m.imgAlt)}
@@ -5389,12 +5431,12 @@ window.MJ_IMAGES = {
             </div>
           </div>
 
-          <div data-key="svc-listing" class="mjx-svc">
+          <div data-key="svc-listing" id="svc-listing" class="mjx-svc">
             ${serviceText(l, html`${points(l.points)}<ul class="mjx-channels" aria-label="${l.name}">
               ${l.channels.map(function (ch) {
                 return html`<li>${ch}</li>`;
               })}
-            </ul>`)}
+            </ul>`, '03')}
             <div class="mjx-svc-visual">
               <div class="mj-zoom mjx-photo">${photo(PHOTO.room, l.imgAlt)}</div>
             </div>
@@ -5419,7 +5461,6 @@ window.MJ_IMAGES = {
             </div>`;
           })}
         </div>
-        <p class="text-lg leading-7 text-[#D5E4E0] max-w-[760px]">${c.clients}</p>
       </div>
     </section>`;
   }
@@ -5588,69 +5629,29 @@ window.MJ_IMAGES = {
     </section>`;
   }
 
-  /** What a point on the stay photo explains. Next to the point, or across the photo on narrow phones. */
-  function spotNote(sp, c, t) {
-    return html`<div class="flex justify-between items-start gap-3">
-        <p class="text-[17px] leading-6 font-semibold">${sp.t}</p>
-        <button type="button" aria-label="${t.site.close}" data-click="how:spot" data-spot="-1" class="shrink-0 -mt-1 -me-1 w-7 h-7 rounded-md flex items-center justify-center text-mj-muted hover:bg-mj-sand cursor-pointer">${icon('X', 'w-4 h-4')}</button>
-      </div>
-      <p class="text-[15px] leading-[22px] text-mj-muted">${sp.d}</p>
-      ${sp.chat &&
-      html`<div class="flex flex-col gap-1.5 pt-1">
-        <p class="self-start bg-mj-sand rounded-[12px_12px_12px_4px] rtl:rounded-[12px_12px_4px_12px] px-3 py-2 text-sm">${c.chatQ}</p>
-        <p class="self-end bg-[#12786C] text-white rounded-[12px_12px_4px_12px] rtl:rounded-[12px_12px_12px_4px] px-3 py-2 text-sm">${c.chatA}</p>
-      </div>`}`;
-  }
-
+  /** Every stay, in three stages side by side: nothing to tap to read it. */
   function howStay(t, s) {
     var c = t.how.stay;
-    var room = c.rooms[s.room];
-    return html`<section id="how-stay" data-key="stay" class="scroll-mt-[72px] bg-mj-night text-white py-16 min-[860px]:py-28">
-      <div class="max-w-[1360px] mx-auto px-5 min-[860px]:px-8 flex flex-col gap-8">
-        <div class="flex flex-col gap-3.5 max-w-[640px]">
+    return html`<section id="how-stay" data-key="stay" class="${'scroll-mt-[72px] ' + SEC}">
+      <div class="${WRAP + ' flex flex-col gap-12 min-[860px]:gap-16'}">
+        <div class="flex flex-col gap-4 max-w-[640px]">
           <h2 class="${H.h1}">${c.title}</h2>
-          <p class="text-lg leading-7 text-[#C9CFCC]">${c.sub}</p>
+          <p class="${H.lead + ' text-mj-muted'}">${c.sub}</p>
         </div>
-        <div role="tablist" aria-label="${c.tabsLabel}" class="flex flex-wrap gap-2">
-          ${c.rooms.map(function (r, i) {
-            var on = i === s.room;
-            return html`<button type="button" role="tab" data-key="${r.id}" aria-selected="${on ? 'true' : 'false'}" tabindex="${on ? '0' : '-1'}" data-click="how:room" data-room="${i}" class="${'mj-seg ' + (on ? 'bg-[#E8C57E] text-mj-on-gold' : 'bg-white/[0.08] text-white hover:text-[#E8C57E]')}">${r.label}</button>`;
+        <ol class="mjx-stages">
+          ${c.rooms.map(function (r) {
+            return html`<li data-key="${r.id}" class="mjx-stage-col">
+              <div class="mjx-stage-img">${U.img(ROOM_IMAGES[r.id], r.alt, 'w-full h-full object-cover')}</div>
+              <h3 class="mjx-svc-name">${r.label}</h3>
+              <p class="mjx-svc-lead">${r.line}</p>
+              <ul class="mjx-points">
+                ${r.spots.map(function (sp, i) {
+                  return html`<li data-key="${'s' + i}"><div><p class="font-semibold">${sp.t}</p><p class="text-mj-muted">${sp.d}</p></div></li>`;
+                })}
+              </ul>
+            </li>`;
           })}
-        </div>
-        <div class="relative">
-          <div data-key="${'room-' + room.id}" role="tabpanel" class="mj-fade relative h-[460px] min-[860px]:h-[640px] rounded-2xl overflow-hidden">
-            ${U.img(ROOM_IMAGES[room.id], room.alt, 'absolute inset-0 w-full h-full object-cover')}
-            <div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(0deg,rgba(10,14,13,0.88)_0%,rgba(10,14,13,0.1)_50%,rgba(10,14,13,0)_100%)]"></div>
-            <div class="absolute start-6 end-6 bottom-6 min-[860px]:start-10 min-[860px]:end-10 min-[860px]:bottom-9 flex flex-col gap-1.5">
-              <h3 class="text-[26px] leading-8 min-[860px]:text-[36px] min-[860px]:leading-[42px] font-semibold tracking-[-0.8px] rtl:tracking-normal">${room.title}</h3>
-              <p class="text-base leading-6 min-[860px]:text-lg min-[860px]:leading-[26px] text-[#E7EFEC]">${room.line}</p>
-            </div>
-            ${room.spots.map(function (sp, i) {
-              var open = s.spot === i;
-              // photos are not mirrored, so the points keep their place in both languages
-              var popSide = sp.x > 60 ? 'right: 42px;' : 'left: 42px;';
-              var popEdge = sp.y > 55 ? ' bottom: -6px;' : ' top: -6px;';
-              return html`<div data-key="${'spot' + i}" style="${'position: absolute; left: ' + sp.x + '%; top: ' + sp.y + '%; transform: translate(-50%, -50%); z-index: ' + (open ? 6 : 4)}">
-                <button type="button" class="mj-spot" aria-expanded="${open ? 'true' : 'false'}" aria-label="${sp.t}" data-click="how:spot" data-spot="${i}"></button>
-                ${open && html`<div class="mj-pop absolute w-[260px] min-[860px]:w-[290px] z-[5] max-[599px]:hidden" role="dialog" aria-label="${sp.t}" style="${popSide + popEdge}">${spotNote(sp, c, t)}</div>`}
-              </div>`;
-            })}
-          </div>
-          <button type="button" class="mj-round absolute start-3 min-[860px]:-start-[26px] top-1/2 -translate-y-1/2 z-[7]" aria-label="${c.prev}" data-click="how:room" data-step="-1">${U.chevron('prev', 'w-[22px] h-[22px]')}</button>
-          <button type="button" class="mj-round absolute end-3 min-[860px]:-end-[26px] top-1/2 -translate-y-1/2 z-[7]" aria-label="${c.next}" data-click="how:room" data-step="1">${U.chevron('next', 'w-[22px] h-[22px]')}</button>
-        </div>
-        ${s.spot >= 0 &&
-        room.spots[s.spot] &&
-        // narrow phones: the note sits under the photo, so it covers neither the points nor the caption
-        html`<div data-key="${'note' + s.spot}" class="mj-pop min-[600px]:hidden scroll-mb-24" role="dialog" aria-label="${room.spots[s.spot].t}">${spotNote(room.spots[s.spot], c, t)}</div>`}
-        <div class="flex items-center gap-4 flex-wrap">
-          <div aria-hidden="true" class="flex-1 grid grid-cols-3 gap-2 min-w-[240px]">
-            ${c.rooms.map(function (r, i) {
-              return html`<span data-key="${'bar' + i}" class="${'h-1 rounded-full transition-colors duration-300 ' + (i <= s.room ? 'bg-[#E8C57E]' : 'bg-white/[0.18]')}"></span>`;
-            })}
-          </div>
-          <p class="text-[15px] text-[#C9CFCC]">${c.progress}</p>
-        </div>
+        </ol>
       </div>
     </section>`;
   }
@@ -5924,7 +5925,6 @@ window.MJ_IMAGES = {
           <div class="${WRAP + ' flex flex-col gap-8'}">
             <div class="flex flex-col gap-4">
               <h1 class="${H.h1}">${c.title}</h1>
-              <p class="${H.lead + ' text-mj-muted max-w-[520px]'}">${c.sub}</p>
             </div>
             <p data-key="q-status" aria-live="polite" class="mjx-sr">${status}</p>
             <div role="group" aria-label="${c.filterLabel}" class="flex flex-wrap gap-2">
@@ -6047,9 +6047,8 @@ window.MJ_IMAGES = {
             err.phone,
             html`<div class="flex gap-2" dir="ltr">
               <span class="min-h-12 px-3.5 rounded-lg bg-mj-sand flex items-center font-semibold text-base shrink-0">+966</span>
-              ${input('phone', 'tel', c.phonePh, MJ.raw('inputmode="numeric" autocomplete="tel-national"'), c.phoneHint)}
-            </div>`,
-            c.phoneHint
+              ${input('phone', 'tel', c.phonePh, MJ.raw('inputmode="numeric" autocomplete="tel-national"'))}
+            </div>`
           )}
           ${field('email', c.email, err.email, input('email', 'email', c.emailPh, MJ.raw('autocomplete="email" dir="ltr"')))}
           ${field('district', c.district, err.district, input('district', 'text', c.districtPh, ''))}
@@ -6072,7 +6071,6 @@ window.MJ_IMAGES = {
         </div>
         <div class="flex items-center gap-5 flex-wrap">
           <button type="submit" class="mj-btn mj-btn-gold">${c.submit}</button>
-          <p class="text-sm leading-5 text-mj-muted">${c.privacy}</p>
         </div>
       </form>
     </div>`;
@@ -6129,26 +6127,17 @@ window.MJ_IMAGES = {
         </section>
 
         <section data-key="contact-strip" class="bg-mj-sand">
-          <div class="${WRAP + ' grid grid-cols-1 min-[560px]:grid-cols-2 min-[1000px]:grid-cols-4 gap-8 py-14 min-[860px]:py-16 items-center'}">
+          <div class="${WRAP + ' mjx-contact-strip py-14 min-[860px]:py-16 items-center'}">
             <div class="flex gap-4 items-center">
               <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTYiIGhlaWdodD0iMTE2IiB2aWV3Qm94PSIwIDAgMTE2IDExNiIgY2xhc3M9InNlZ25vIj48dGl0bGU+V2hhdHNBcHAgTXlKdXJuZWV6PC90aXRsZT48ZyB0cmFuc2Zvcm09InNjYWxlKDQpIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDI5djI5aC0yOXoiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMxYjFmMWUiIGQ9Ik0yIDIuNWg3bTEgMGgybTEgMGgzbTIgMGgxbTEgMGg3bS0yNSAxaDFtNSAwaDFtMiAwaDRtMSAwaDFtMyAwaDFtNSAwaDFtLTI1IDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoNG00IDBoMW0xIDBoM20xIDBoMW0tMjUgMWgxbTEgMGgzbTEgMGgxbTMgMGgxbTIgMGgxbTIgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0yNSAxaDFtMSAwaDNtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTI1IDFoMW01IDBoMW0xIDBoM20xIDBoM20zIDBoMW01IDBoMW0tMjUgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0xNSAxaDFtNCAwaDJtLTE3IDFoMW0xIDBoMW0zIDBoMm0zIDBoMW0yIDBoMm0zIDBoMW0yIDBoMW0xIDBoMW0tMjUgMWgxbTMgMGgybTQgMGgybTIgMGgybTIgMGgybTEgMGgxbTEgMGgybS0yNCAxaDFtMyAwaDJtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtMSAwaDJtMiAwaDJtMSAwaDFtLTI1IDFoMW0zIDBoMm0yIDBoMm0yIDBoMW00IDBoMW0xIDBoMW0xIDBoMW0tMjIgMWg0bTEgMGgybTUgMGgxbTEgMGgxbTIgMGgybTUgMGgxbS0yMSAxaDJtMSAwaDFtMSAwaDJtMyAwaDJtMiAwaDJtMyAwaDJtLTI1IDFoMm0yIDBoMW0xIDBoMW0xIDBoMW0xIDBoMm0xIDBoM201IDBoMm0xIDBoMW0tMjMgMWgxbTQgMGgxbTEgMGgxbTUgMGgybTEgMGg0bS0yMiAxaDJtMiAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMSAwaDVtMiAwaDFtLTE2IDFoMW0xIDBoMm0yIDBoMW0xIDBoMW0zIDBoMW0zIDBoMW0tMjUgMWg3bTEgMGgybTEgMGgybTMgMGgxbTEgMGgxbTEgMGgxbTMgMGgxbS0yNSAxaDFtNSAwaDFtMyAwaDFtNSAwaDFtMyAwaDFtMyAwaDFtLTI1IDFoMW0xIDBoM20xIDBoMW0yIDBoMm0zIDBoN20yIDBoMW0tMjQgMWgxbTEgMGgzbTEgMGgxbTQgMGgxbTIgMGgybTEgMGgxbTIgMGgxbTEgMGgybS0yNCAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMiAwaDFtNCAwaDJtMSAwaDNtMSAwaDJtLTI1IDFoMW01IDBoMW01IDBoMW0zIDBoNW0tMjEgMWg3bTEgMGgxbTEgMGgybTIgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTIgMGgxIi8+PC9nPjwvc3ZnPgo=" alt="${c.qrAlt}" width="88" height="88" class="w-[88px] h-[88px] rounded-lg bg-white shrink-0">
               <div>
                 <p class="text-sm text-mj-muted">${c.whatsapp}</p>
                 <a href="${'https://wa.me/' + C.whatsapp}" target="_blank" rel="noopener" class="font-semibold hover:text-mj-teal-ink hover:underline underline-offset-4" dir="ltr">${C.phone}</a>
-                <p class="text-[13px] text-mj-muted">${c.scan}</p>
               </div>
-            </div>
-            <div>
-              <p class="text-sm text-mj-muted">${c.phoneLabel}</p>
-              <a href="${'tel:' + C.phone.replace(/\s/g, '')}" class="font-semibold text-[17px] hover:text-mj-teal-ink hover:underline underline-offset-4" dir="ltr">${C.phone}</a>
             </div>
             <div>
               <p class="text-sm text-mj-muted">${c.emailLabel}</p>
               <a href="${'mailto:' + C.ownerEmail}" class="font-semibold text-[17px] hover:text-mj-teal-ink hover:underline underline-offset-4">${C.ownerEmail}</a>
-            </div>
-            <div>
-              <p class="text-sm text-mj-muted">${c.ownerTitle}</p>
-              <p class="text-[15px] leading-[22px]">${c.ownerText}</p>
             </div>
           </div>
         </section>
