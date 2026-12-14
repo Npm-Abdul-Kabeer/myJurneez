@@ -176,7 +176,7 @@ html:not(.hv-hide) .hdr .bar{box-shadow:0 10px 30px -20px rgba(20,25,27,.35)}
 .brand{padding-inline:0}
 /* 7: footer colours as on the live site */
 .foot{background:#0b4f47!important;color:#fff}
-.foot h4{color:#fff!important}
+.foot :is(h4,.foot-h){color:#fff!important}
 .foot a,.foot-bottom,.foot .muted{color:#c9ddd8!important}
 .foot a:hover{color:#fff!important}
 .foot-bottom{border-top-color:rgba(255,255,255,.16)!important}

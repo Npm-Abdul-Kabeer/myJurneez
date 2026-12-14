@@ -107,10 +107,10 @@
   var foot =
     '<footer class="foot"><div class="wrap"><div class="foot-grid">' +
       '<div class="foot-brand"><img src="/assets/logo-dark.png" alt="MyJurneez" width="837" height="200"><p class="muted" style="margin-top:22px;padding-inline-start:8px;max-width:320px;font-size:13px;line-height:18px;color:rgba(255,255,255,.7)">Riyadh, Saudi Arabia.</p></div>' +
-      '<div><h4>Our services</h4><ul>' + services.map(function (s) { return '<li><a href="' + s[1] + '">' + s[3] + '</a></li>'; }).join('') + '</ul></div>' +
-      '<div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/book">Book a stay</a></li></ul></div>' +
-      '<div><h4>Support</h4><ul>' + support.map(function (s) { return '<li><a href="' + s[1] + '">' + s[3] + '</a></li>'; }).join('') + '</ul></div>' +
-      '<div class="foot-social"><h4>Follow us</h4><div class="soc">' +
+      '<div><h2 class="foot-h">Our services</h2><ul>' + services.map(function (s) { return '<li><a href="' + s[1] + '">' + s[3] + '</a></li>'; }).join('') + '</ul></div>' +
+      '<div><h2 class="foot-h">Company</h2><ul><li><a href="/about">About us</a></li><li><a href="/book">Book a stay</a></li></ul></div>' +
+      '<div><h2 class="foot-h">Support</h2><ul>' + support.map(function (s) { return '<li><a href="' + s[1] + '">' + s[3] + '</a></li>'; }).join('') + '</ul></div>' +
+      '<div class="foot-social"><h2 class="foot-h">Follow us</h2><div class="soc">' +
 '<a href="#" data-placeholder aria-label="MyJurneez on Instagram (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM12 3.6c2.7 0 3 0 4.1.1 2.8.1 4.1 1.4 4.2 4.2.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c-.1 2.8-1.4 4.1-4.2 4.2-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-2.8-.1-4.1-1.4-4.2-4.2C3.6 15 3.6 14.7 3.6 12s0-3 .1-4.1C3.8 5.1 5.1 3.8 7.9 3.7 9 3.6 9.3 3.6 12 3.6ZM12 2C9.3 2 8.9 2 7.9 2.1 4.2 2.2 2.2 4.2 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.7 2.2 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.7-.2 5.7-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.7-2.2-5.7-5.8-5.8C15.1 2 14.7 2 12 2Z"/></svg></a>' +
 '<a href="#" data-placeholder aria-label="MyJurneez on X (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.3L5.6 21h-3l7.1-8.1L2.2 3h6.2l4.3 5.7L17.8 3Zm-1 16.2h1.7L7.3 4.7H5.5l11.3 14.5Z"/></svg></a>' +
 '<a href="#" data-placeholder aria-label="MyJurneez on LinkedIn (link to come)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.8H3.4V20h3.5V8.8ZM5.2 3.4a2 2 0 1 0 0 4.1 2 2 0 0 0 0-4.1ZM20.6 13.9c0-3-.7-5.4-4.2-5.4-1.7 0-2.8.9-3.3 1.8V8.8H9.8V20h3.5v-5.5c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.7 1.8 3V20h3.5v-6.1Z"/></svg></a>' +
@@ -128,10 +128,10 @@
         '<div class="ways"><a class="way" href="tel:+966564066589">' + MJ.icon('phone') + 'Call</a><a class="way" href="https://wa.me/966564066589" target="_blank" rel="noopener">' + MJ.icon('whatsapp') + 'WhatsApp</a><a class="way" href="mailto:info@myjurneez.com">' + MJ.icon('mail') + 'Email</a></div>' +
         '<p class="or">or ask us to call you</p>' +
         '<form novalidate class="acc" style="gap:16px">' +
-          '<div class="field" data-req="name"><label for="f-name">Full name</label><input class="input" id="f-name" name="name" autocomplete="name"><span class="msg">' + MJ.icon('info') + 'Enter your full name.</span></div>' +
-          '<div class="field" data-req="phone"><label for="f-phone">Mobile number</label><input class="input" id="f-phone" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="5X XXX XXXX" aria-describedby="f-phone-h"><span class="hint" id="f-phone-h">Saudi mobile, 9 digits starting with 5</span><span class="msg">' + MJ.icon('info') + 'Enter 9 digits starting with 5.</span></div>' +
-          '<div class="field"><label for="f-units">Apartments <span class="opt">(optional)</span></label><select class="input" id="f-units" name="units"><option value="">Choose one</option><option>A whole building</option><option>1 apartment</option><option>2 to 5 apartments</option><option>6 to 20 apartments</option><option>More than 20</option></select></div>' +
-          '<div class="field"><label for="f-dist">District <span class="opt">(optional)</span></label><input class="input" id="f-dist" name="district" autocomplete="address-level2" placeholder="e.g. Al Malqa"></div>' +
+          '<div class="field" data-req="name"><label for="sp-name">Full name</label><input class="input" id="sp-name" name="name" autocomplete="name"><span class="msg">' + MJ.icon('info') + 'Enter your full name.</span></div>' +
+          '<div class="field" data-req="phone"><label for="sp-phone">Mobile number</label><input class="input" id="sp-phone" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="5X XXX XXXX" aria-describedby="f-phone-h"><span class="hint" id="f-phone-h">Saudi mobile, 9 digits starting with 5</span><span class="msg">' + MJ.icon('info') + 'Enter 9 digits starting with 5.</span></div>' +
+          '<div class="field"><label for="sp-units">Apartments <span class="opt">(optional)</span></label><select class="input" id="sp-units" name="units"><option value="">Choose one</option><option>A whole building</option><option>1 apartment</option><option>2 to 5 apartments</option><option>6 to 20 apartments</option><option>More than 20</option></select></div>' +
+          '<div class="field"><label for="sp-dist">District <span class="opt">(optional)</span></label><input class="input" id="sp-dist" name="district" autocomplete="address-level2" placeholder="e.g. Al Malqa"></div>' +
           '<button class="btn btn-primary" type="submit">Request a call ' + MJ.icon('arrow', 'arrow') + '</button>' +
           '<p class="caption">We use your details only to contact you about your building.</p>' +
         '</form>' +
@@ -347,7 +347,6 @@
       ['.phero:not(.home) :is(.crumbs, .badge, .eyebrow, h1 ~ p, .btn-row, .chips-row)', 'up', 1200, 380, 80],
       ['.phero:not(.home) .phero-art', 'curtain', 1600, 250, 0],
       [".adv-head .lead", "up", 1100, 180, 0],
-      [".avx-card", "up", 800, 60, 90],
       [".feat-copy .lead", "up", 1100, 180, 0],
       [".listed > span", "up", 900, 260, 0],
       [".listed li", "up", 900, 340, 70],

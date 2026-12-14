@@ -31,13 +31,16 @@ try{var r=document.referrer;if(!(r&&new URL(r).origin===location.origin))documen
     location.href = to;
   }, true);
   /* keep language and theme in step with the rest of the site */
-  var h = document.documentElement;
+  /* only save a value when it actually changes: the page markup starts as lang="en", and saving that on an unrelated
+     class change used to overwrite the visitor's Arabic choice before the app had read it */
+  var h = document.documentElement, lastL = h.getAttribute('lang'), lastT = h.getAttribute('data-theme');
   new MutationObserver(function () {
     try {
-      var l = (h.getAttribute('lang') || 'en').slice(0, 2); localStorage.setItem('mj-lang', l === 'ar' ? 'ar' : 'en');
-      var t = h.getAttribute('data-theme') || (h.classList.contains('dark') ? 'dark' : 'light'); localStorage.setItem('mj-theme', t === 'dark' ? 'dark' : 'light');
+      var l = h.getAttribute('lang'), t = h.getAttribute('data-theme');
+      if (l !== lastL) { lastL = l; localStorage.setItem('mj-lang', (l || '').slice(0, 2) === 'ar' ? 'ar' : 'en'); }
+      if (t !== lastT) { lastT = t; if (lastT !== null || t) localStorage.setItem('mj-theme', t === 'dark' ? 'dark' : 'light'); }
     } catch (x) {}
-  }).observe(h, { attributes: true, attributeFilter: ['lang', 'data-theme', 'class'] });
+  }).observe(h, { attributes: true, attributeFilter: ['lang', 'data-theme'] });
 })();
 </script>
     <meta charset="UTF-8" />
@@ -875,7 +878,7 @@ main [data-key=why-stat] p.text-sm:not(#x){font-size:14px!important;line-height:
 </style>
 <script>document.documentElement.classList.add("hv-still")</script></head>
   <body class="bg-mj-bg text-mj-ink antialiased selection:bg-[#12786C] selection:text-white">
-<a class="mj-skip" href="#main" data-skip>Skip to content</a><div id="hv-intro" aria-hidden="true"><div class="hv-intro-mark"><span class="hv-intro-word"><span style="--i:0">M</span><span style="--i:1">y</span><span style="--i:2">J</span><span style="--i:3">u</span><span style="--i:4">r</span><span style="--i:5">n</span><span style="--i:6">e</span><span style="--i:7">e</span><span style="--i:8">z</span></span><i></i><small>Elevated stays · Riyadh</small></div></div>
+<a class="mj-skip" href="#main" data-skip>Skip to content</a><div id="hv-intro" aria-hidden="true" lang="en" dir="ltr"><div class="hv-intro-mark"><span class="hv-intro-word"><span style="--i:0">M</span><span style="--i:1">y</span><span style="--i:2">J</span><span style="--i:3">u</span><span style="--i:4">r</span><span style="--i:5">n</span><span style="--i:6">e</span><span style="--i:7">e</span><span style="--i:8">z</span></span><i></i><small>Elevated stays · Riyadh</small></div></div>
 
     <div id="root"></div>
     <script>
@@ -7034,7 +7037,7 @@ window.MJ_IMAGES = {
         { id: '3br', label: t.stay.filter3br },
       ];
 
-      return html`<main>
+      return html`<main id="main" tabindex="-1">
         <section class="bg-gradient-to-b from-mj-cream-soft to-mj-bg border-b border-mj-gold-line">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
             <div class="max-w-3xl space-y-2.5">
@@ -7469,7 +7472,7 @@ window.MJ_IMAGES = {
     var waText = 'Hello MyJurneez, my booking reference is ' + b.reference + '.';
     return html`<div class="space-y-5">
       <div class="space-y-2">
-        <h2 class="inline-flex items-center gap-2 text-base font-semibold text-mj-teal-ink">
+        <h2 id="booking-confirmed" tabindex="-1" class="inline-flex items-center gap-2 text-base font-semibold text-mj-teal-ink outline-none">
           ${icon('CheckCircle2', 'w-5 h-5')}
           <span>${t.apartment.confirmedTitle}</span>
         </h2>
@@ -7828,6 +7831,8 @@ window.MJ_IMAGES = {
     }
     if (!s.guestName.trim() || !EMAIL_RE.test(s.guestEmail.trim()) || s.guestPhone.replace(/\D/g, '').length < 8) {
       s.formError = t.apartment.formError;
+      var bad = !s.guestName.trim() ? 'co-name' : !EMAIL_RE.test(s.guestEmail.trim()) ? 'co-email' : 'co-phone';
+      setTimeout(function () { var f = document.getElementById(bad); if (f) f.focus(); }, 30); /* take the visitor to the first field to fix */
       return;
     }
     if (!s.agreeTerms) {
@@ -7866,6 +7871,7 @@ window.MJ_IMAGES = {
     ctx.app.createBooking(booking);
     s.confirmedBooking = booking;
     s.step = 'confirmed';
+    setTimeout(function () { var h = document.getElementById('booking-confirmed'); if (h) h.focus({ preventScroll: true }); }, 40); /* screen readers announce the confirmation */
     var panel = document.querySelector('aside');
     if (panel && panel.getBoundingClientRect().top < 0) setTimeout(function () {
       panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -9889,6 +9895,7 @@ window.MJ_IMAGES = {
       mountAll(MJ.morph(rootEl.firstElementChild, shellMarkup()));
     }
     renderPage();
+    syncHistory();
 
     save(STORAGE_BOOKINGS, store.bookings);
     save(STORAGE_INQUIRIES, store.ownerInquiries);
@@ -9897,6 +9904,36 @@ window.MJ_IMAGES = {
     save(STORAGE_SESSION, store.session);
   }
   MJ.render = render;
+
+  /* Browser Back and Forward move between the app's pages (the apartment list, an apartment, My Booking...)
+     instead of leaving /book. The address stays /book; each page gets its own history entry, and going back
+     returns to where the visitor had scrolled. */
+  var navKey = null, fromHistory = null;
+  function syncHistory() {
+    var k = store.activePage + (store.activePage === 'apartment' ? ':' + store.selectedListingId : '');
+    if (k === navKey) return;
+    var st = { mjBook: 1, p: store.activePage, id: store.selectedListingId, y: 0 };
+    try {
+      if (navKey === null || fromHistory) history.replaceState(fromHistory || st, '');
+      else {
+        var cur = history.state && history.state.mjBook ? history.state : null;
+        if (cur) history.replaceState(Object.assign({}, cur, { y: scrollY }), '');
+        history.pushState(st, '');
+      }
+    } catch (e) {}
+    navKey = k;
+    var back = fromHistory; fromHistory = null;
+    if (back && back.y) requestAnimationFrame(function () { scrollTo(0, back.y); });
+  }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('popstate', function (e) {
+    var s = e.state;
+    if (!s || !s.mjBook) return;
+    fromHistory = s;
+    store.activePage = s.p;
+    if (s.id) store.selectedListingId = s.id;
+    render();
+  });
 
   // While the visitor has not picked light or dark, follow changes to the device setting.
   function onDeviceTheme(event) {
@@ -10332,12 +10369,12 @@ html[dir=rtl] header nav[aria-label="Main navigation"] button::before{transform-
 /* round 23 audit: same header on small phones as the owner site (logo, language, theme, menu), 44px touch targets */
 @media (max-width:420px){
   header.sticky{padding:8px 8px 0}
-  header.sticky>div:first-child{padding:0 4px 0 12px!important}
+  header.sticky>div:first-child,html[dir=rtl] header.sticky>div:first-child{padding-block:0!important;padding-inline:12px 4px!important}
   header.sticky>div:first-child>.flex.items-center>button.md\:hidden{display:none!important}
   header.sticky>div:first-child>.flex.items-center{gap:0!important}
 }
 @media (max-width:359px){
-  header.sticky img.mj-logo-light,header.sticky img.mj-logo-dark{height:30px!important;width:auto}
+  header.sticky img.mj-logo-light,header.sticky img.mj-logo-dark{height:28px!important;width:auto}
   header.sticky>div:first-child>button.shrink-0{min-height:44px}
 }
 @media (max-width:1023px){

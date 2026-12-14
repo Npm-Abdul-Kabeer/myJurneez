@@ -176,6 +176,7 @@ window.MJ_AR = {
 "Your guests": "ضيوفك",
 "Who books, when, and what they want.": "من يحجز، ومتى، وماذا يريد.",
 "Pricing": "التسعير",
+"Steps": "الخطوات",
 "Site": "الموقع",
 "The right price for every night.": "السعر المناسب لكل ليلة.",
 "Occupancy": "الإشغال",
