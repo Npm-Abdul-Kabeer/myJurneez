@@ -663,3 +663,82 @@ html[lang=ar] .il text{font-family:var(--fb)}
 /* the opening MyJurneez screen is identical in both languages */
 html[lang=ar] #hv-intro .hv-intro-word{letter-spacing:-.045em!important}
 html[lang=ar] #hv-intro .hv-intro-mark small{letter-spacing:.34em!important}
+
+/* ===== round 26: From Riyadh to MENA, a scroll-drawn route on the home page ===== */
+.road-x{padding-block:clamp(88px,10vw,150px)}
+.road-x .rx-head{max-width:720px;margin-bottom:clamp(56px,7vw,96px)}
+.road-x .rx-head .lead{margin-top:16px;font-size:20px;line-height:30px}
+.rx-wrap{position:relative}
+.rx{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;list-style:none;margin:0;padding:0}
+.rx-stop{position:relative;display:grid;gap:28px;align-content:start}
+.rx-node{position:relative;z-index:1;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;
+  background:var(--pg-a);color:var(--t700);box-shadow:inset 0 0 0 1.5px var(--t300);
+  transition:background-color .45s ease,color .45s ease,box-shadow .45s ease}
+.rx-node svg{width:26px;height:26px}
+.rx-when{display:block;font-size:13px;line-height:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--t700)}
+.rx-txt h3{margin-top:10px;font-family:'DM Sans',system-ui,sans-serif;font-size:clamp(26px,2.4vw,34px);line-height:1.15;font-weight:600;letter-spacing:-.02em;color:var(--g900)}
+.rx-txt p{margin-top:10px;font-size:17px;line-height:26px;color:var(--g500);max-width:260px}
+/* the route: a quiet track, the drawn part in teal, a gold marker at its tip */
+.rx-track{position:absolute;top:30.5px;inset-inline-start:32px;inset-inline-end:0;height:3px;border-radius:2px;background:rgba(22,124,111,.14);pointer-events:none}
+.rx-fill{position:absolute;inset:0;border-radius:inherit;background:var(--t500);transform-origin:left center;transform:scaleX(var(--p,0))}
+html[dir=rtl] .rx-fill{transform-origin:right center}
+.rx-tip{position:absolute;top:50%;inset-inline-start:calc(var(--p,0) * 100%);width:14px;height:14px;margin-block-start:-7px;margin-inline-start:-7px;border-radius:50%;background:#e8c57e;box-shadow:0 0 0 4px var(--pg-a);opacity:calc(min(1, var(--p,0) * 40) * (1 - max(0, var(--p,0) * 40 - 39)))}
+/* stops light up as the route reaches them */
+.rx-stop.on .rx-node{background:var(--t500);color:#fff;box-shadow:inset 0 0 0 1.5px var(--t500)}
+.rx-stop.now .rx-node{background:#e8c57e;color:var(--t900);box-shadow:inset 0 0 0 1.5px #e8c57e,0 0 0 8px rgba(232,197,126,.22)}
+@media (prefers-reduced-motion:no-preference){
+  .road-x.js .rx-node svg{transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+  .road-x.js .rx-stop:not(.on):not(.now) .rx-node svg{transform:scale(.7)}
+  .road-x.js .rx-stop.on .rx-node{animation:rxPop .55s cubic-bezier(.3,1.5,.5,1)}
+  .road-x.js .rx-txt>*{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .road-x.js .rx-stop:not(.on) .rx-txt>*{opacity:.28;transform:translateY(14px)}
+  .road-x.js .rx-stop.on .rx-txt>:nth-child(2){transition-delay:.06s}
+  .road-x.js .rx-stop.on .rx-txt>:nth-child(3){transition-delay:.12s}
+  .road-x.js .rx-fill{transition:none}
+}
+@keyframes rxPop{0%{transform:scale(.86)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+[data-theme=dark] .rx-txt h3{color:#f5f6f6}
+[data-theme=dark] .rx-txt p{color:#b9c2c5}
+[data-theme=dark] .rx-when{color:var(--t300)}
+[data-theme=dark] .rx-node{color:var(--t300);box-shadow:inset 0 0 0 1.5px rgba(121,190,176,.55)}
+[data-theme=dark] .rx-track{background:rgba(121,190,176,.16)}
+/* phones and small tablets: the route runs down the page */
+@media (max-width:899px){
+  .rx{grid-template-columns:minmax(0,1fr);gap:44px}
+  .rx-stop{grid-template-columns:56px minmax(0,1fr);gap:20px}
+  .rx-node{width:56px;height:56px}
+  .rx-node svg{width:24px;height:24px}
+  .rx-track{top:var(--t0,28px);height:var(--th,0px);inset-inline-start:26.5px;inset-inline-end:auto;width:3px}
+  .rx-fill,html[dir=rtl] .rx-fill{transform-origin:center top;transform:scaleY(var(--p,0))}
+  .rx-tip{top:calc(var(--p,0) * 100%);inset-inline-start:50%;margin-block-start:-7px}
+  .rx-txt{padding-top:4px}
+  .rx-txt h3{margin-top:6px;font-size:26px}
+  .rx-txt p{max-width:none}
+}
+@media (min-width:900px){
+  .rx-track{-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+  html[dir=rtl] .rx-track{-webkit-mask-image:linear-gradient(to left,#000 82%,transparent);mask-image:linear-gradient(to left,#000 82%,transparent)}
+}
+
+/* Round 28: "Who stays with us" (rental management) and the About team roster */
+.gx-grid{display:grid;gap:clamp(20px,2.4vw,32px);grid-template-columns:1fr}
+@media (min-width:700px){.gx-grid{grid-template-columns:repeat(3,1fr)}}
+.gx-c{margin:0;display:flex;flex-direction:column;gap:18px}
+.gx-img{aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:var(--g100)}
+@media (max-width:699px){.gx-img{aspect-ratio:4/3}}
+.gx-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover) and (pointer:fine){.gx-c:hover .gx-img img{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.gx-img img{transition:none}.gx-c:hover .gx-img img{transform:none}}
+.gx-c b{display:block;font-family:var(--fh);font-weight:600;font-size:clamp(20px,1.7vw,24px);line-height:1.25}
+.gx-c figcaption span{display:block;font-size:16px;line-height:24px;color:var(--g500);margin-top:4px}
+html[data-theme=dark] .gx-c figcaption span{color:rgba(255,255,255,.72)}
+.crew{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid rgba(255,255,255,.16)}
+@media (min-width:900px){.crew{grid-template-columns:repeat(4,1fr)}}
+.crew-p{display:flex;flex-direction:column;gap:6px;padding:32px 24px 32px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.crew-p+.crew-p{padding-inline-start:24px;border-inline-start:1px solid rgba(255,255,255,.16)}
+@media (max-width:899px){.crew-p:nth-child(odd){padding-inline-start:0;border-inline-start:0}}
+.crew-av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(232,197,126,.5);color:#e8c57e;margin-bottom:14px}
+.crew-av svg{width:30px;height:30px}
+.crew-p b{font-family:var(--fh);font-weight:600;font-size:clamp(20px,1.8vw,24px);line-height:1.25;color:#fff}
+.crew-p>span:last-child{font-size:16px;line-height:24px;color:rgba(255,255,255,.78)}
+@media (max-width:420px){.crew{grid-template-columns:1fr}.crew-p,.crew-p+.crew-p{padding-inline:0;border-inline-start:0}}

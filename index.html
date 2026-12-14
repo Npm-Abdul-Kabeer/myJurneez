@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MyJurneez · Short-stay management for apartment owners in Riyadh</title>
 <meta name="description" content="You own the building. We build the business. Expert business advisory, end-to-end rental management and our own booking platform.">
-<script>(function(){document.documentElement.classList.add('hv-over');var t='';try{var n=performance.getEntriesByType('navigation')[0];t=n&&n.type}catch(e){}if(t!=='back_forward'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]still/.test(location.search))document.documentElement.classList.add('hv-intro')})()</script>
+<script>(function(){document.documentElement.classList.add('hv-over');var t='';try{var n=performance.getEntriesByType('navigation')[0];t=n&&n.type}catch(e){}/* the landing page opens at the top on a visit or reload (Back/Forward still return to where you were; a #link still jumps) */if('scrollRestoration' in history){history.scrollRestoration='manual';addEventListener('pagehide',function(){try{sessionStorage.setItem('mj-home-y',String(scrollY))}catch(e){}});if(t==='back_forward'){addEventListener('load',function(){var y=0;try{y=+sessionStorage.getItem('mj-home-y')||0}catch(e){}scrollTo(0,y)})}else if(!location.hash)scrollTo(0,0)}if(t!=='back_forward'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!/[?&]still/.test(location.search))document.documentElement.classList.add('hv-intro')})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/ds.css"><link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/home2.css">
@@ -247,6 +247,19 @@
     <p class="nx-src">Occupancy is the share of nights booked, Nov 2025 to Oct 2026. Riyadh average: AirDNA, 10,019 listings.</p>
   </div></section>
 
+  <section class="road-x" id="roadmap" aria-labelledby="road-t"><div class="wrap">
+    <div class="rx-head"><h2 class="display" id="road-t">From Riyadh to MENA.</h2><p class="lead">Starting in Riyadh. Not stopping there.</p></div>
+    <div class="rx-wrap">
+      <div class="rx-track" aria-hidden="true"><i class="rx-fill"></i><i class="rx-tip"></i></div>
+      <ol class="rx" role="list">
+        <li class="rx-stop now" style="--i:0"><span class="rx-node"><i data-icon="pin"></i></span><div class="rx-txt"><span class="rx-when">Now</span><h3>Riyadh</h3><p>Two clients and 12 live listings today.</p></div></li>
+        <li class="rx-stop" style="--i:1"><span class="rx-node"><i data-icon="building"></i></span><div class="rx-txt"><span class="rx-when">Next</span><h3>Saudi cities</h3><p>More cities across the Kingdom.</p></div></li>
+        <li class="rx-stop" style="--i:2"><span class="rx-node"><i data-icon="globe"></i></span><div class="rx-txt"><span class="rx-when">Then</span><h3>The GCC</h3><p>Neighbouring Gulf markets.</p></div></li>
+        <li class="rx-stop" style="--i:3"><span class="rx-node"><i data-icon="flag"></i></span><div class="rx-txt"><span class="rx-when">Later</span><h3>MENA</h3><p>The wider region.</p></div></li>
+      </ol>
+    </div>
+  </div></section>
+
   <section class="sec-big bg-t50 voices" aria-labelledby="voi-t"><div class="wrap">
     <div class="sec-head"><h2 class="display" id="voi-t">Our clients.</h2></div>
     <ul class="clients-ppl" aria-label="Clients">
@@ -279,6 +292,56 @@
   var px = innerWidth * (window.devicePixelRatio || 1), c = navigator.connection;
   v.src = (innerWidth < 900 || (c && c.saveData)) ? v.dataset.srcSm : px >= 3000 ? v.dataset.src : v.dataset.srcMd;
   if (!window.MJ.reduced) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+})();
+/* From Riyadh to MENA: plays once as the section comes into view. */
+(function () {
+  var sec = document.querySelector('.road-x'); if (!sec) return;
+  var track = sec.querySelector('.rx-track'), wrap = sec.querySelector('.rx-wrap');
+  var stops = [].slice.call(sec.querySelectorAll('.rx-stop')), nodes = stops.map(function (s) { return s.querySelector('.rx-node'); });
+  var RM = matchMedia('(prefers-reduced-motion: reduce)'), at = [], vertical = false, raf = 0;
+  sec.classList.add('js');
+  function measure() {
+    vertical = matchMedia('(max-width: 899px)').matches;
+    var w = wrap.getBoundingClientRect();
+    if (vertical) {
+      var c0 = nodes[0].getBoundingClientRect(), cN = nodes[nodes.length - 1].getBoundingClientRect();
+      var top = c0.top + c0.height / 2 - w.top, len = cN.top + cN.height / 2 - w.top - top;
+      track.style.setProperty('--t0', top + 'px'); track.style.setProperty('--th', len + 'px');
+      at = nodes.map(function (n) { var r = n.getBoundingClientRect(); return (r.top + r.height / 2 - w.top - top) / len; });
+    } else {
+      var t = track.getBoundingClientRect(), rtl = document.documentElement.dir === 'rtl';
+      at = nodes.map(function (n) { var r = n.getBoundingClientRect(), c = r.left + r.width / 2; return (rtl ? t.right - c : c - t.left) / t.width; });
+    }
+    update();
+  }
+  function update() {
+    raf = 0;
+    sec.style.setProperty('--p', p.toFixed(4));
+    stops.forEach(function (s, i) { s.classList.toggle('on', p >= at[i] - 0.002); });
+  }
+  /* once the section comes into view, the route draws itself from Riyadh to MENA and each stop lights up
+     in turn, one after another (about 3 seconds, once); no further scrolling needed */
+  var p = 0, played = false;
+  function play() {
+    if (played) return; played = true;
+    if (RM.matches) { p = 1; update(); return; }
+    var t0 = 0, D = 3000;
+    function step(t) {
+      if (!t0) t0 = t;
+      var x = Math.min(1, (t - t0) / D);
+      p = x; /* an even pace, so the stops arrive at a steady rhythm */
+      update();
+      if (x < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if (window.IntersectionObserver) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(); io.disconnect(); } }); }, { threshold: 0.35 });
+    io.observe(wrap);
+  } else play();
+  addEventListener('resize', measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(wrap);
+  measure();
 })();
 /* Advisory: a pinned stage, like Apple's product pages. The section holds still while the page scrolls past it,
    and the scroll position decides which of the four steps is on stage: one step and its drawing at a time.
